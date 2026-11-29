@@ -178,42 +178,6 @@ Power BI dashboards and Python-based web interfaces.
 
 ---
 
-## 📊 Dataset and Project Scale
-
-The broader analytics project uses multiple airline-themed datasets.
-
-Examples of documented dataset sizes include:
-
-| Dataset | Approximate Records | Analytical Purpose |
-|---|---:|---|
-| Flight Daily Operations | 723,308 | Flight schedules, delays and operational performance |
-| Crew Duty | 723,400 | Duty activity and workforce analysis |
-| Cargo Analytics | 173,729 | Cargo movement and freight yield |
-| Catering Analytics | 4 million+ | Meal demand and catering performance |
-| Ground Handling | 138 station-level records | Ground-handling performance comparisons |
-
-These are project-reported dataset sizes and are not live IndiGo production counts.
-
-### CrewSafe AI — V3 Roster Results
-
-The CrewSafe V3 simulation produced the following results:
-
-| Metric | V3 Result |
-|---|---:|
-| Eligible flight records | 714,613 |
-| Complete proposed flight assignments | 557,992 |
-| Held flight records | 156,621 |
-| Proposed roster coverage | 78.08% |
-| Operating crew positions | 3,597,927 |
-| Proposed deadheading movements | 11,978 |
-| Eligible crew profiles | 16,562 |
-
-These figures describe **the V3 proposed roster**, not actual IndiGo flight operations.
-
-A complete proposed assignment does not automatically establish flight-readiness, FDTL compliance or dispatch authorization.
-
----
-
 ## 📈 Power BI Enterprise Analytics
 
 The Power BI component focuses on transforming aviation datasets into interactive operational and commercial reports.
