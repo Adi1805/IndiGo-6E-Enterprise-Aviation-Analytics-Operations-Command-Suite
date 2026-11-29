@@ -9,309 +9,785 @@
 [![SQL](https://img.shields.io/badge/SQL-Advanced_Data_Modeling-CC292B?logo=microsoftsqlserver&logoColor=white&style=for-the-badge)]()
 [![DAX](https://img.shields.io/badge/DAX-Time_Intelligence_%26_Measures-001F5B?style=for-the-badge)]()
 
-> **A mission-critical enterprise intelligence ecosystem built for InterGlobe Aviation Limited (IndiGo 6E) — India's largest carrier.**  
-> Seamlessly integrates **AWS S3 data lakes**, an enterprise **Snowflake Star-Schema warehouse**, in-database **Snowflake Cortex AI**, an executive **15+ page Power BI operational suite**, and full-stack **Machine Learning and Agentic AI applications**.
+An independent aviation analytics and AI portfolio project inspired by the operational complexity of **InterGlobe Aviation Limited (IndiGo 6E)**.
+
+The project explores how business intelligence, cloud data warehousing, machine learning and crew-scheduling analytics can support decision-making across airline operations.
+
+It brings together multiple project components:
+
+- Enterprise airline analytics using Power BI
+- Cloud data engineering with AWS S3 and Snowflake
+- Natural-language business intelligence through an AI Copilot
+- Crew rostering and FDTL planning analysis using CrewSafe AI
+- Predictive catering demand and waste analysis
+
+> **Project disclaimer:** This is an independent academic and portfolio project. It is not developed, endorsed, deployed or certified by IndiGo, InterGlobe Aviation Limited or the Directorate General of Civil Aviation (DGCA). Data outputs and crew assignments are historical, simulated or proposed unless explicitly identified otherwise.
+
+---
+
+## 📸 Project Preview
+
+### Enterprise Aviation Analytics Command Suite
+
+![IndiGo 6E Power BI Command Suite](screenshots/powerbi-overview.png)
+
+*Power BI command suite covering airline performance, commercial intelligence and operational analytics.*
+
+### CrewSafe AI — Airline Crew Operations Dashboard
+
+![CrewSafe AI Dashboard](screenshots/crewsafe-overview.png)
+
+*Python Flask dashboard for exploring proposed crew assignments, flight manifests and crew activity.*
+
+### DGCA FDTL Screening & AI Intelligence
+
+![CrewSafe FDTL Intelligence](screenshots/crewsafe-fdtl-intelligence.png)
+
+*Reconstructed duty analysis, conditional FDTL screening, explainable findings and delay-impact simulation.*
 
 ---
 
 ## 📑 Table of Contents
 
-- [Executive Summary](#-executive-summary)
-- [Enterprise Architecture](#-enterprise-architecture)
-- [Dataset Scale & Star Schema Design](#-dataset-scale--star-schema-design)
-- [Power BI Enterprise Analytics Suite](#-power-bi-enterprise-analytics-suite)
-- [Cloud Warehousing & Snowflake Cortex AI](#-cloud-warehousing--snowflake-cortex-ai)
-- [Full-Stack AI / ML Applications](#-full-stack-ai--ml-applications)
-  - [1. IndiGo 6E AI Copilot (Generative AI)](#1-indigo-6e-ai-copilot-generative-ai)
-  - [2. Autonomous Crew FDTL Safety Agent (Agentic AI)](#2-autonomous-crew-fdtl-safety-agent-agentic-ai)
-  - [3. Catering Waste Optimizer (Predictive ML)](#3-catering-waste-optimizer-predictive-ml)
-- [Project Directory Structure](#-project-directory-structure)
-- [Installation & Getting Started](#-installation--getting-started)
-- [Quantifiable Business Impact & ROI](#-quantifiable-business-impact--roi)
-- [Author & License](#-author--license)
+1. [Project Overview](#-project-overview)
+2. [Technology Stack](#-technology-stack)
+3. [Solution Architecture](#-solution-architecture)
+4. [Dataset and Project Scale](#-dataset-and-project-scale)
+5. [Power BI Enterprise Analytics](#-power-bi-enterprise-analytics)
+6. [Cloud Data Engineering and Snowflake AI](#-cloud-data-engineering-and-snowflake-ai)
+7. [CrewSafe AI — Crew Operations Intelligence](#-crewsafe-ai--crew-operations-intelligence)
+8. [AI Copilot and Predictive Analytics](#-ai-copilot-and-predictive-analytics)
+9. [Project Structure](#-project-structure)
+10. [Installation and Setup](#-installation-and-setup)
+11. [Validation and Limitations](#-validation-and-limitations)
+12. [Business Applications](#-business-applications)
+13. [Future Enhancements](#-future-enhancements)
+14. [Author and Acknowledgments](#-author-and-acknowledgments)
 
 ---
 
-## 🌐 Executive Summary
+## 🌐 Project Overview
 
-IndiGo operates over **2,000+ daily flights across 138 global destinations**, transporting over 100 million passengers annually. Managing this scale requires real-time coordination across **flight dispatch, crew rostering, air cargo, catering procurement, and global ground handling vendor SLAs**.
+Airline operations involve multiple interconnected functions:
 
-This repository delivers an end-to-end analytics platform that transforms raw operational logs into strategic decision intelligence:
-- **Cloud Engineering:** Ingests and stages high-frequency aviation data via **AWS S3**, transformed into an optimized Star-Schema data warehouse on **Snowflake**.
-- **In-Database AI:** Employs **Snowflake Cortex AI** SQL functions (`COMPLETE`, `CLASSIFY_TEXT`) for zero-latency cancellation classification and ground handler assessment.
-- **Business Intelligence:** Delivers **15+ Power BI operational pages** with 40+ complex DAX measures, geospatial mapping, and compensation waterfall analysis.
-- **Predictive & Agentic AI:** Integrates custom full-stack Python web applications utilizing **Random Forest regression** for catering demand forecasting, an **Agentic AI** system enforcing DGCA pilot fatigue compliance, and an **LLM-powered conversational copilot**.
+- Flight scheduling and punctuality
+- Aircraft utilization and network planning
+- Pilot and cabin-crew allocation
+- Flight Duty Time Limitation (FDTL) management
+- Catering procurement and meal demand
+- Air cargo and ancillary revenue
+- Ground handling and airport performance
+- Crew layovers and workforce analytics
 
----
+This project investigates how those functions can be analyzed through a unified data and AI architecture.
 
-## 🏛️ Enterprise Architecture
+### Project Objectives
 
-```
-┌─────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                   DATA INGESTION & LAKE                                     │
-│  34 Enterprise CSV Datasets (Flight Ops, Crew Rosters, Cargo AWBs, Catering, 138 Stations)   │
-│                                           │                                                 │
-│                                   ▼ [AWS S3 Staging]                                        │
-│                        s3://indigo-dw-operations-lake/                                      │
-└───────────────────────────────────────────┬─────────────────────────────────────────────────┘
-                                            │
-                                            ▼
-┌─────────────────────────────────────────────────────────────────────────────────────────────┐
-│                           SNOWFLAKE ENTERPRISE CLOUD DATA WAREHOUSE                         │
-│   Database: INDIGO_DW | Schema: OPERATIONS | Warehouse: INDIGO_WH                           │
-│                                                                                             │
-│  ┌───────────────────────┐   ┌──────────────────────┐   ┌────────────────────────────────┐  │
-│  │ FACT TABLES           │   │ DIMENSION TABLES     │   │ SNOWFLAKE CORTEX AI            │  │
-│  │ • FACT_FLIGHT_OPS     │   │ • DIM_PILOT          │   │ • CORTEX.COMPLETE()            │  │
-│  │ • FACT_CREW_DUTY      │   │ • DIM_CABIN_CREW     │   │ • CORTEX.CLASSIFY_TEXT()       │  │
-│  │ • FACT_CARGO          │   │ • DIM_FLEET          │   │ • CORTEX.SENTIMENT()           │  │
-│  │ • FACT_CATERING       │   │ • DIM_AIRPORTS (138) │   │ (In-database LLM Analytics)    │  │
-│  │ • FACT_GROUND_HANDLER │   │ • DIM_BLUCHIP_TIER   │   │                                │  │
-│  └───────────────────────┘   └──────────────────────┘   └────────────────────────────────┘  │
-└───────────────────────┬─────────────────────────────────────────────┬───────────────────────┘
-                        │                                             │
-                        ▼                                             ▼
-┌──────────────────────────────────────────────┐  ┌───────────────────────────────────────────┐
-│           POWER BI ANALYTICS SUITE           │  │     FULL-STACK AI / ML APPLICATIONS       │
-│    DirectQuery & Star-Schema Data Model      │  │        Streamlit + Python Engine          │
-│                                              │  │                                           │
-│  • Flight Operations & On-Time Perf (OTP)   │  │  🤖 IndiGo 6E AI Copilot (LLM-Powered)   │
-│  • Crew Workforce & Salary Waterfalls        │  │     Natural language conversational Q&A   │
-│  • 6E CarGo & Freighter Yield Analytics      │  │                                           │
-│  • In-Flight Catering Economics              │  │  🛡️ Crew FDTL Safety Agent (Agentic AI)  │
-│  • 138-Station Ground Handler SLA Benchmark  │  │     Autonomous DGCA CAR 7J-I monitoring   │
-│  • Fleet Utilization & Order Book            │  │                                           │
-│  • BluChip Loyalty Customer Frequency        │  │  🍽️ Catering Waste Optimizer (ML)         │
-│                                              │  │     Random Forest demand forecasting      │
-└──────────────────────────────────────────────┘  └───────────────────────────────────────────┘
-```
+**1. Centralize operational analytics**
+
+Organize aviation datasets into structured analytical models for reporting and comparison.
+
+**2. Improve operational visibility**
+
+Present flight, crew, fleet, catering and commercial metrics through interactive dashboards.
+
+**3. Explore AI-assisted decision-making**
+
+Apply machine learning and natural-language interfaces to selected analytical problems.
+
+**4. Develop a crew-scheduling prototype**
+
+Use a proposed roster to investigate crew assignments, operating movements, positioning and FDTL planning constraints.
+
+**5. Make analytical findings explainable**
+
+Present the reason behind a screening result, including data limitations and supporting evidence.
 
 ---
 
-## 📊 Dataset Scale & Star Schema Design
+## 🧰 Technology Stack
 
-The warehouse unifies **34 relational datasets** into an enterprise Star Schema, handling millions of records with sub-second query performance:
+| Category | Technologies |
+|---|---|
+| Programming | Python, SQL |
+| Business Intelligence | Microsoft Power BI, DAX, Power Query |
+| Cloud Storage | Amazon S3 |
+| Cloud Data Warehousing | Snowflake |
+| In-Database AI Exploration | Snowflake Cortex AI |
+| Backend Development | Flask |
+| AI Application Development | Streamlit |
+| Machine Learning | scikit-learn, Isolation Forest, Random Forest |
+| Data Processing | Pandas, NumPy, Python CSV utilities |
+| Local Data Storage | SQLite |
+| Frontend | HTML5, CSS3, JavaScript |
+| Development | Windows 11, Python 3.11 |
+| Version Control | Git, GitHub |
 
-| Table Name | Type | Row Count | Attributes | Primary Business Focus |
-|---|---|---|---|---|
-| `FACT_FLIGHT_DAILY_OPERATIONS` | Fact | **723,308** | 79 Columns | Route delays, passenger load factors, OTP %, ancillary revenue |
-| `FACT_CREW_DUTY` | Fact | **723,400** | 55 Columns | Duty hours, flight hours, layover hotel costs, FDTL flags |
-| `FACT_CARGO_ALIGNED` | Fact | **173,729** | 63 Columns | Air Waybill (AWB), chargeable weight, freight yield, belly vs freighter |
-| `FACT_CATERING_ENHANCED` | Fact | **4,000,000+** | 85 Columns | Uplift count, IndiGoStretch premium meals, meal waste % |
-| `FACT_GROUND_HANDLERS` | Fact | **138** | 23 Columns | Turnaround SLAs, baggage delivery times, ISAGO safety ratings |
-| `DIM_PILOT` | Dimension | **400+** | 72 Columns | Captain/FO licensing, fleet type, monthly basic pay, CTC breakdown |
-| `DIM_CABIN_CREW` | Dimension | **2,000+** | 54 Columns | Crew basing, overtime slabs, forex entitlements, training academy |
-| `DIM_FLEET` | Dimension | **400+** | 27 Columns | A320neo, A321neo, ATR 72-600, B777-300ER, MSN, aircraft age |
-| `DIM_FLEET_ORDER_BOOK` | Dimension | **1,000+** | 15 Columns | Firm orders, XLR delivery pipeline, engine specifications |
-
----
-
-## 📈 Power BI Enterprise Analytics Suite
-
-The Power BI dashboard provides a **comprehensive command center** designed for executive leadership (CEO, COO, VP Airport Operations, Head of Crew Scheduling, and Commercial Directorate).
-
-### 1. Flight Daily Operations & On-Time Performance (OTP)
-* **Real-Time Punctuality:** Analyzes OTP % across 723K+ flights segmented by Domestic vs International routes, departure hour time-bands, and aircraft families.
-* **Commercial Yield Tracking:** Interactive decomposition of Total Flight Revenue into Base Ticket Revenue and Optional Ancillaries (Seat Select, Fast Forward, 6E Eats, Excess Baggage).
-
-### 2. Crew Workforce, Basing & Compensation Waterfalls
-* **Pilot & Cabin Crew Salary Waterfalls:** Custom financial waterfall visuals tracking Gross Compensation down to Basic Pay, Flying Hour Allowance, Domestic/International Layover Per Diems, Night Flying, and Standby Allowances.
-* **Crew Layover Optimization:** Cost-per-layover tracking across major operating bases (DEL, BOM, BLR, HYD, CCU, MAA) against contract hotel rates and shuttle expenses.
-
-### 3. 6E CarGo & Freighter Yield Logistics
-* **Volumetric vs Actual Weight Efficiency:** Monitors freight yield (INR/kg) across belly-hold capacity on passenger aircraft vs dedicated Airbus A321P2F freighters.
-* **Commodity Breakdown:** Tracks high-value electronics, pharmaceuticals, perishables, and dangerous goods (DG) compliance across bonded customs hubs.
-
-### 4. In-Flight Catering Economics & Menu Margin Analysis
-* **IndiGoStretch & Buy-on-Board (BOB) Profitability:** Compares meal procurement costs against sales revenue across distinct flight duration sectors.
-* **Uplift Waste Tracking:** Identifies flights with chronic over-catering to reduce disposal and carbon emissions.
-
-### 5. Airport Ground Handling Operations & Vendor SLA Management
-* **138-Station GPS Geospatial Map:** Custom-coded bubble map rendering every domestic and international station with precise latitude/longitude coordinates, sized by turnaround SLA target.
-* **Agile vs Third-Party Benchmark:** Ranked horizontal clustered bar charts contrasting in-house subsidiary **Agile Airport Services (31m turnaround, 22m last-bag SLA across 96 Indian stations)** against **34 international third-party handlers (45–60m turnaround at DXB, LHR, IST, SIN, BKK)**.
-* **Executive Scorecard Matrix:** Multi-tier station drill-down showing handler parent group, ISAGO Level 4 safety audit status, deicing capabilities, and local billing currencies.
+Different technologies are used across different project components. The Flask-based CrewSafe application can run locally without connecting to AWS S3 or Snowflake, provided its required databases are available.
 
 ---
 
-## ❄️ Cloud Warehousing & Snowflake Cortex AI
+## 🏗️ Solution Architecture
 
-All transactional datasets are staged via AWS S3 and loaded into Snowflake using optimized multi-cluster virtual warehouses. **Snowflake Cortex AI** is executed directly inside SQL DDLs and views for in-database intelligence:
+The broader project uses a combination of cloud analytics, business intelligence and local Python applications.
 
-### Automated Cancellation Root-Cause Categorization
-```sql
-CREATE OR REPLACE VIEW INDIGO_DW.OPERATIONS.V_CANCELLATION_AI_CLASSIFIED AS
-SELECT
-    FLIGHT_NUMBER,
-    FLIGHT_DATE,
-    ORIGIN_IATA || ' -> ' || DESTINATION_IATA AS ROUTE,
-    CANCELLATION_REASON,
-    SNOWFLAKE.CORTEX.CLASSIFY_TEXT(
-        CANCELLATION_REASON,
-        ARRAY_CONSTRUCT(
-            'Weather / Low Visibility (CAT III)',
-            'Technical / AOG Maintenance',
-            'ATC Air Traffic Slot Restriction',
-            'Crew FDTL Flight Duty Expiry',
-            'Airport Infrastructure Congestion',
-            'Commercial Consolidation'
-        )
-    ):label::VARCHAR AS AI_STANDARDIZED_REASON,
-    SNOWFLAKE.CORTEX.CLASSIFY_TEXT(
-        CANCELLATION_REASON,
-        ARRAY_CONSTRUCT('Weather', 'Technical', 'ATC', 'Crew', 'Airport', 'Commercial')
-    ):score::FLOAT AS CONFIDENCE_SCORE
-FROM INDIGO_DW.OPERATIONS.FACT_FLIGHT_DAILY_OPERATIONS
-WHERE IS_CANCELLED = 'True';
+```mermaid
+flowchart TD
+    A["Aviation Project Datasets"] --> B["Data Cleaning and Validation"]
+
+    B --> C["AWS S3 / Snowflake Analytics Pipeline"]
+    C --> D["Enterprise Star Schema"]
+    D --> E["Power BI Analytics"]
+    D --> F["Snowflake Cortex AI Exploration"]
+
+    B --> G["Validated Flight and Crew Data"]
+    G --> H["V3 Proposed Crew Roster"]
+    H --> I["CrewSafe AI Flask Dashboard"]
+
+    G --> J["DGCA Pilot and Cabin Screening Modules"]
+    H --> J
+    J --> K["FDTL Intelligence and Delay Simulation"]
+    K --> I
+
+    B --> L["AI Copilot and Predictive ML Experiments"]
 ```
 
-### In-Database Ground Handler Vendor Assessment
-```sql
-CREATE OR REPLACE VIEW INDIGO_DW.OPERATIONS.V_GROUND_HANDLER_AI_ASSESSMENT AS
-SELECT
-    AIRPORT_IATA,
-    GROUND_HANDLER,
-    HANDLING_MODEL,
-    TURNAROUND_SLA_TARGET_MINUTES,
-    BAGGAGE_DELIVERY_SLA_FIRST_BAG_MIN,
-    RAMP_SAFETY_AUDIT_RATING,
-    SNOWFLAKE.CORTEX.COMPLETE(
-        'mistral-large2',
-        CONCAT(
-            'You are IndiGo VP Ground Operations. Evaluate this ground handler in 2 sentences. ',
-            'Station: ', AIRPORT_IATA, ', Handler: ', GROUND_HANDLER,
-            ', Model: ', HANDLING_MODEL, ', Turnaround SLA: ', TURNAROUND_SLA_TARGET_MINUTES, ' min',
-            ', First Bag SLA: ', BAGGAGE_DELIVERY_SLA_FIRST_BAG_MIN, ' min',
-            ', Safety Certification: ', RAMP_SAFETY_AUDIT_RATING,
-            '. Benchmark: Agile Airport Services (31 min turnaround, 8 min first bag, ISAGO certified).'
-        )
-    ) AS AI_EXECUTIVE_ASSESSMENT
-FROM INDIGO_DW.OPERATIONS.FACT_GROUND_HANDLERS;
-```
+**Architecture note:** The diagram represents the overall project design. The cloud analytics pipeline, Power BI reports, AI applications and local CrewSafe prototype are separate components and should not be interpreted as a single live airline production system.
+
+### Main Architectural Layers
+
+**Data layer**
+
+Flight operations, crew duties, employee profiles, fleet information, catering, cargo and related aviation datasets.
+
+**Processing layer**
+
+Data validation, normalization, timezone handling, reconciliation and analytical transformations.
+
+**Analytics layer**
+
+Power BI reporting, SQL-based analysis and cloud data warehouse exploration.
+
+**Intelligence layer**
+
+ML-assisted analysis, conversational interfaces, roster reconstruction and FDTL planning screens.
+
+**Presentation layer**
+
+Power BI dashboards and Python-based web interfaces.
 
 ---
 
-## 🤖 Full-Stack AI / ML Applications
+## 📊 Dataset and Project Scale
 
-Beyond business intelligence dashboards, this project deploys **three dedicated full-stack web applications** built with Python, scikit-learn, and Streamlit.
+The broader analytics project uses multiple airline-themed datasets.
 
-### 1. IndiGo 6E AI Copilot (Generative AI)
-* **What it does:** An executive natural-language analytics assistant. Business users ask free-form operational questions in plain English and receive instant data-backed answers with dynamically generated Plotly charts.
-* **Sample Queries Handled:**
-  - *"What was our average on-time performance on metro routes last month?"*
-  - *"Compare revenue contribution between saver fares and IndiGoStretch business seats."*
-  - *"Which international ground handlers have turnaround SLAs exceeding 50 minutes?"*
-* **Architecture:** Streamlit frontend + dynamic conversational prompt engineering + real-time statistical aggregation across 100K+ cached flight records.
+Examples of documented dataset sizes include:
 
-### 2. Autonomous Crew FDTL Safety Agent (Agentic AI)
-* **What it does:** An autonomous compliance monitor that enforces **DGCA Civil Aviation Requirements (CAR Section 7, Series J, Part I)** regarding Flight Duty Time Limitations (FDTL).
-* **The Agentic Loop:**
-  - **Perceive:** Scans 723,400+ crew duty logs across all 400+ pilots and 2,000+ cabin crew.
-  - **Reason:** Evaluates rolling duty windows:
-    - *24-Hour Duty Hours* (Limit: 12 hrs)
-    - *7-Day Flight Hours* (Limit: 30 hrs)
-    - *30-Day Cumulative Hours* (Limit: 100 hrs)
-  - **Act:** Triggers color-coded **CRITICAL** (limit exceeded) and **WARNING** (approaching 85% threshold) alerts, auto-generating an executive safety briefing for crew dispatchers to prevent regulatory groundings and fines.
+| Dataset | Approximate Records | Analytical Purpose |
+|---|---:|---|
+| Flight Daily Operations | 723,308 | Flight schedules, delays and operational performance |
+| Crew Duty | 723,400 | Duty activity and workforce analysis |
+| Cargo Analytics | 173,729 | Cargo movement and freight yield |
+| Catering Analytics | 4 million+ | Meal demand and catering performance |
+| Ground Handling | 138 station-level records | Ground-handling performance comparisons |
 
-### 3. Catering Waste Optimizer (Predictive ML)
-* **What it does:** Solves the airline industry's persistent over-catering problem (where airlines routinely discard 15–20% of loaded perishable fresh food).
-* **Algorithm & Modeling:**
-  - Employs a **Random Forest Regressor** trained on 200,000+ sector flight records.
-  - **Key Features:** Passenger booking count, route group distance, flight duration, departure hour time-band, meal window type (breakfast/lunch/dinner), and historical participation rates.
-  - **Results:** Achieves high demand prediction accuracy, allowing catering managers to load optimal buffer quantities. Reduces food wastage by an estimated **15–20%**, translating to tens of crores in procurement savings.
+These are project-reported dataset sizes and are not live IndiGo production counts.
+
+### CrewSafe AI — V3 Roster Results
+
+The CrewSafe V3 simulation produced the following results:
+
+| Metric | V3 Result |
+|---|---:|
+| Eligible flight records | 714,613 |
+| Complete proposed flight assignments | 557,992 |
+| Held flight records | 156,621 |
+| Proposed roster coverage | 78.08% |
+| Operating crew positions | 3,597,927 |
+| Proposed deadheading movements | 11,978 |
+| Eligible crew profiles | 16,562 |
+
+These figures describe **the V3 proposed roster**, not actual IndiGo flight operations.
+
+A complete proposed assignment does not automatically establish flight-readiness, FDTL compliance or dispatch authorization.
 
 ---
 
-## 📁 Project Directory Structure
+## 📈 Power BI Enterprise Analytics
 
-```
-IndiGo-Aviation-Analytics-Suite/
+The Power BI component focuses on transforming aviation datasets into interactive operational and commercial reports.
+
+### 1. Flight Operations & On-Time Performance
+
+Analytical areas include:
+
+- Scheduled flight activity
+- Airport and route performance
+- Domestic versus international operations
+- Departure delays and cancellation patterns
+- Aircraft and route-level comparisons
+- Passenger traffic and load factors
+
+![Flight Operations Analytics](screenshots/powerbi-flight-operations.png)
+
+*Flight operations analytics with interactive filters and performance measures.*
+
+### 2. Crew Workforce & Compensation
+
+This area explores:
+
+- Pilot and cabin-crew workforce distribution
+- Crew bases and designations
+- Flying and duty-hour metrics
+- Salary and allowance breakdowns
+- Layover-related costs
+- Workforce allocation patterns
+
+![Crew Workforce Analytics](screenshots/powerbi-crew-workforce.png)
+
+*Crew workforce and compensation analytics.*
+
+### 3. Air Cargo & Freight Intelligence
+
+The cargo component explores:
+
+- Cargo movement and shipment volumes
+- Freight yield
+- Cargo revenue analysis
+- Belly cargo versus dedicated freighter operations
+- Weight and utilization metrics
+- Route and shipment-category comparisons
+
+![Air Cargo Analytics](screenshots/powerbi-cargo.png)
+
+*Air cargo performance and freight analytics.*
+
+### 4. In-Flight Catering Analytics
+
+This component analyzes:
+
+- Catering procurement and uplift
+- Meal demand patterns
+- Buy-on-board performance
+- Menu contribution and profitability
+- Waste and consumption trends
+- Catering performance by route and flight duration
+
+![Catering Analytics](screenshots/powerbi-catering.png)
+
+*Catering operations and commercial performance.*
+
+### 5. Airport Ground Handling
+
+Analytical areas include:
+
+- Airport turnaround performance
+- Ground handler comparisons
+- Service-level agreement indicators
+- Baggage delivery metrics
+- Domestic and international station performance
+- Vendor performance analysis
+
+![Ground Handling Dashboard](screenshots/powerbi-ground-handling.png)
+
+*Airport station and ground-handling analytics.*
+
+### 6. Network, Fleet & Aircraft Utilization
+
+This component focuses on:
+
+- Fleet composition
+- Aircraft-family comparisons
+- Network coverage
+- Route distribution
+- Capacity and utilization
+- Fleet-planning analytics
+
+![Network and Fleet Analytics](screenshots/powerbi-network-fleet.png)
+
+*Network and aircraft fleet intelligence.*
+
+---
+
+## ❄️ Cloud Data Engineering and Snowflake AI
+
+The broader project includes a cloud-oriented analytical architecture using AWS S3 and Snowflake.
+
+### AWS S3
+
+Amazon S3 serves as a potential staging layer for storing source files before ingestion into the analytical warehouse.
+
+### Snowflake
+
+The Snowflake component explores relational modeling and SQL-based analytics using:
+
+- Fact and dimension tables
+- Star-schema design
+- Data transformations
+- Analytical views
+- Aggregations and business metrics
+
+### Snowflake Cortex AI
+
+The project also explores AI-assisted SQL analytics through functions such as:
+
+- `SNOWFLAKE.CORTEX.COMPLETE`
+- `SNOWFLAKE.CORTEX.CLASSIFY_TEXT`
+
+Potential use cases include cancellation-reason classification and summarization of ground-handler performance.
+
+Cortex features depend on the Snowflake account, available models, permissions and current function support.
+
+This section describes the project's cloud analytics component. It does not imply that every workflow is deployed as a continuously running production service.
+
+---
+
+## 🛡️ CrewSafe AI — Crew Operations Intelligence
+
+**CrewSafe AI** is a Python Flask application for exploring historical proposed airline crew assignments and performing conditional FDTL planning analysis.
+
+The application uses the V3 roster as its primary assignment source.
+
+### Main Dashboard Sections
+
+#### 1. Operations Overview
+
+The overview summarizes:
+
+- Complete proposed flight assignments
+- Operating crew positions
+- Proposed deadheading movements
+- Proposed roster coverage
+- Major departure stations
+- Aircraft distribution
+
+![CrewSafe Operations Overview](screenshots/crewsafe-overview.png)
+
+#### 2. Flight Roster
+
+The Flight Roster module supports:
+
+- Searching flights by number, airport or source record
+- Viewing scheduled departures
+- Examining route and aircraft details
+- Inspecting proposed operating crew assignments
+- Reviewing available positioning movements
+
+![CrewSafe Flight Roster](screenshots/crewsafe-flight-roster.png)
+
+#### 3. Crew Directory
+
+The Crew Directory supports:
+
+- Crew profile lookup
+- Employee IGA-based search
+- Role filtering
+- Home-base information
+- Fleet endorsements
+- Individual recorded movements
+
+![CrewSafe Crew Directory](screenshots/crewsafe-crew-directory.png)
+
+#### 4. Crew Positioning
+
+This module displays proposed non-operating movements, including deadheading.
+
+It is designed to help examine crew connectivity and positioning patterns.
+
+A proposed positioning movement does not confirm that a commercial passenger seat or ticket was booked.
+
+![CrewSafe Positioning](screenshots/crewsafe-positioning.png)
+
+---
+
+## 🔍 DGCA FDTL Intelligence
+
+The integrated FDTL Intelligence module provides crew-specific planning analysis using pilot and cabin screening engines.
+
+### Key Capabilities
+
+**Crew Duty Reconstruction**
+
+Reconstructs provisional duty groups from the available movement history.
+
+**Pilot and Cabin Screening**
+
+Uses separate pilot and cabin-crew rule modules to evaluate supported planning constraints.
+
+**Flight Duty Period Analysis**
+
+Displays estimated FDP hours, applicable planning limits and remaining headroom where the calculation is available.
+
+**Explainable Findings**
+
+Presents rule findings, evidence gaps and reasons requiring further investigation.
+
+**Longitudinal Duty Review**
+
+Attempts sequential screening across recorded duties. When earlier history cannot be cleared, subsequent results are not represented as verified compliant.
+
+**Machine Learning Workload Analysis**
+
+Uses Isolation Forest to highlight unusual patterns within the reconstructed duty history.
+
+The anomaly score is not a clinical fatigue prediction or a regulatory compliance score.
+
+### FDTL Intelligence Dashboard
+
+![FDTL Intelligence Dashboard](screenshots/crewsafe-fdtl-intelligence.png)
+
+### Delay Impact Simulator
+
+The simulator explores changes to the final reconstructed duty under selected ground-delay assumptions.
+
+Available scenarios include:
+
+| Scenario | Simulated Delay |
+|---|---:|
+| Baseline | 0 minutes |
+| Scenario A | +30 minutes |
+| Scenario B | +60 minutes |
+| Scenario C | +90 minutes |
+
+The simulator maintains the original crew reporting time while shifting the final flight's departure and estimated arrival together.
+
+It can display changes in estimated FDP and calculated planning headroom.
+
+![FDTL Delay Simulator](screenshots/crewsafe-delay-simulator.png)
+
+### Understanding FDTL Results
+
+| Result | Interpretation |
+|---|---|
+| Conditional planning pass | Supported checks passed under the available assumptions |
+| Planning screen failed | The screening engine returned a blocking finding |
+| Review required | The duty or evidence requires additional examination |
+| Prior duty unresolved | Earlier duty/rest history has not been cleared |
+| FDTL not established | Full regulatory compliance cannot be demonstrated from the available evidence |
+
+**Regulatory limitation:** CrewSafe AI is not certified by DGCA or approved for airline dispatch. Its screening engines use documented planning-rule implementations that must be independently verified against the regulations applicable to the relevant date and operation.
+
+---
+
+## 🤖 AI Copilot and Predictive Analytics
+
+The wider aviation analytics project also explores other AI applications.
+
+These are separate project components and may be published independently of the CrewSafe repository.
+
+### 1. IndiGo 6E AI Copilot
+
+A conversational analytics application intended to make airline metrics easier to explore through natural-language questions.
+
+Example questions:
+
+- What is the average on-time performance across selected routes?
+- How does ancillary revenue vary between flight segments?
+- Which stations show higher turnaround times?
+- How do aircraft families compare by utilization?
+
+The project explores LLM-powered responses alongside data-backed statistical analysis.
+
+![6E AI Copilot](screenshots/ai-copilot.png)
+
+### 2. Catering Waste Optimizer
+
+A predictive machine-learning component exploring catering demand estimation.
+
+Potential model features include:
+
+- Route and sector duration
+- Passenger volume
+- Departure time
+- Meal service window
+- Historical consumption patterns
+- Catering uplift quantity
+
+The project explores Random Forest regression as a forecasting approach.
+
+![Catering Waste Optimizer](screenshots/catering-optimizer.png)
+
+Any waste-reduction percentage or financial saving should be supported by a clearly documented evaluation before being described as a measured result.
+
+---
+
+## 📁 Project Structure
+
+The current CrewSafe application uses the following core source files:
+
+```text
+6E-Aviation-Analytics/
 │
-├── AI_Apps/                                    # Full-Stack AI/ML Python Applications
-│   ├── indigo_copilot.py                       # GenAI Conversational Copilot (Streamlit)
-│   ├── catering_optimizer.py                   # Random Forest Catering Demand Predictor
-│   │
-│   ├── agents/                                 # Agentic AI Autonomous Systems
-│   │   └── crew_safety_agent.py                # 24/7 DGCA FDTL Compliance Monitor
-│   │
-│   └── models/                                 # Serialized ML Models & Artifacts
-│       ├── catering_rf_model.pkl
-│       └── catering_encoders.pkl
+├── crewsafe_indigo_dashboard.py
+├── crewsafe_dgca_intelligence_v2.py
+├── dgca_pilot_rules_v58.py
+├── dgca_cabin_rules_v58.py
+├── flight_data_validation_v58.py
+├── payroll_calibration_v58.py
 │
-├── SQL/                                        # Cloud Data Warehouse DDLs & Queries
-│   ├── indigo_snowflake_star_schema.sql        # Star-Schema DDL & S3 COPY INTO
-│   ├── snowflake_cortex_ai_views.sql           # Cortex COMPLETE & CLASSIFY_TEXT queries
-│   └── update_fact_ground_handler_snowflake.sql# 138-Station GPS Data Pipeline
+├── screenshots/
+│   ├── powerbi-overview.png
+│   ├── powerbi-flight-operations.png
+│   ├── powerbi-crew-workforce.png
+│   ├── powerbi-cargo.png
+│   ├── powerbi-catering.png
+│   ├── powerbi-ground-handling.png
+│   ├── powerbi-network-fleet.png
+│   ├── crewsafe-overview.png
+│   ├── crewsafe-flight-roster.png
+│   ├── crewsafe-crew-directory.png
+│   ├── crewsafe-positioning.png
+│   ├── crewsafe-fdtl-intelligence.png
+│   ├── crewsafe-delay-simulator.png
+│   ├── ai-copilot.png
+│   └── catering-optimizer.png
 │
-├── PowerBI/                                    # Business Intelligence Assets
-│   ├── IndiGo_6E_Operations_Master.pbix        # Master 15-Page Power BI File
-│   └── DAX_Measures_Library.dax                # Complete DAX Formula Repository
+├── sample_data/
+│   └── README.md
 │
-├── Data_Dictionary/                            # Enterprise Metadata Documentation
-│   ├── IndiGo_Star_Schema_Dictionary.md
-│   └── DGCA_FDTL_Compliance_Rules.md
-│
-├── requirements.txt                            # Python Package Dependencies
-└── README.md                                   # Project Documentation
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
+
+Only include files and screenshots that are actually being published.
+
+The broader Power BI, cloud SQL, AI Copilot and catering modules can be added to the repository later if their source files are available and appropriate for public release.
 
 ---
 
-## 🚀 Installation & Getting Started
+## 🚀 Installation and Setup
+
+### Requirements
+
+- Python 3.11 or compatible version
+- Git
+- Flask
+- scikit-learn
+- Timezone data support for Windows
+- SQLite databases matching the expected CrewSafe schemas
 
 ### 1. Clone the Repository
+
 ```bash
-git clone https://github.com/your-username/IndiGo-Aviation-Analytics-Suite.git
-cd IndiGo-Aviation-Analytics-Suite
+git clone https://github.com/YOUR_USERNAME/6E-Aviation-Analytics.git
+cd 6E-Aviation-Analytics
 ```
 
-### 2. Set Up Python Environment
-```bash
-python -m venv venv
-# On Windows:
-venv\Scripts\activate
-# On macOS/Linux:
-source venv/bin/activate
+Replace `YOUR_USERNAME` with your GitHub username and use your actual repository name.
 
-pip install -r requirements.txt
+### 2. Create a Virtual Environment
+
+For Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-### 3. Launch the AI Applications
+For macOS/Linux:
 
-**Launch the IndiGo 6E AI Copilot:**
 ```bash
-streamlit run AI_Apps/indigo_copilot.py --server.port 8501
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-**Launch the Autonomous Crew FDTL Safety Agent:**
+### 3. Install Dependencies
+
 ```bash
-streamlit run AI_Apps/agents/crew_safety_agent.py --server.port 8502
+python -m pip install -r requirements.txt
 ```
 
-**Launch the Catering Waste Optimizer:**
-```bash
-streamlit run AI_Apps/catering_optimizer.py --server.port 8503
+A minimal requirements file for the uploaded CrewSafe modules is:
+
+```text
+Flask
+scikit-learn
+tzdata
 ```
 
-### 4. Power BI Setup
-1. Open `PowerBI/IndiGo_6E_Operations_Master.pbix` in **Power BI Desktop**.
-2. Update the Snowflake connection parameters under **Transform Data ➔ Data Source Settings** to point to your `INDIGO_DW.OPERATIONS` warehouse.
-3. Click **Apply Changes** to refresh visuals and DAX calculations.
+### 4. Configure Local Data
+
+The current dashboard expects three local SQLite databases:
+
+```text
+generated_datasets/
+├── CREWSAFE_FAST_ROSTER_V3/
+│   └── roster_v3_20261124_103944_083121.sqlite3
+│
+├── flight_validation_v58/
+│   └── flight_validation_v58.sqlite3
+│
+└── CREWSAFE_PHASE3/
+    └── crew_safety.sqlite3
+```
+
+**These databases are not included in the public repository.**
+
+A runnable public demonstration requires independently prepared, appropriately licensed or synthetic databases with compatible schemas.
+
+Do not upload private employee data, payroll records, confidential operational datasets or unrestricted copies of internal databases.
+
+### 5. Run the CrewSafe Dashboard
+
+```bash
+python crewsafe_indigo_dashboard.py
+```
+
+Open:
+
+**http://127.0.0.1:5070**
+
+### 6. Run the FDTL Intelligence Application Separately (Optional)
+
+The FDTL Intelligence module can also run as a standalone local Flask application:
+
+```bash
+python crewsafe_dgca_intelligence_v2.py
+```
+
+Open:
+
+**http://127.0.0.1:5073**
+
+When launched through the master dashboard, the FDTL Intelligence module is integrated into the CrewSafe interface.
+
+### Important Setup Note
+
+The current published Python code is database-dependent. It cannot provide a complete interactive demonstration from source code alone until compatible demonstration data is configured.
 
 ---
 
-## 💼 Quantifiable Business Impact & ROI
+## ✅ Validation and Limitations
 
-| Domain | Operational Problem | Platform Solution | Projected Business Impact |
-|---|---|---|---|
-| **Catering Operations** | 15–20% perishable food discarded per sector | Random Forest meal demand predictive loading | **INR 50–75 Cr annual savings** in food procurement |
-| **Crew Scheduling** | Manual audits risking DGCA fatigue breaches | 24/7 Agentic AI proactive warning system | **100% DGCA CAR 7J-I compliance**; prevents aircraft grounding |
-| **Ground Handling** | Unmonitored overseas third-party turnaround delays | 138-station SLA benchmark & GPS tracking | Identifies **15–30 min turnaround gaps** for vendor renegotiation |
-| **Operations Management** | Siloed Excel reports delaying daily decisions | Snowflake Cortex AI + Power BI Command Center | **Sub-second executive decision-making** via real-time analytics |
+CrewSafe AI is a decision-support and research prototype.
+
+The following distinctions are important:
+
+| Area | Current Scope |
+|---|---|
+| V3 roster | Proposed flight and crew assignments |
+| Flight timing | Includes estimated arrival timestamps |
+| Crew duties | Reconstructed from available movement records |
+| Initial rest | May require assumptions |
+| Pilot screening | Provisional rule-engine assessment |
+| Cabin screening | Provisional rule-engine assessment |
+| Longitudinal history | May remain unresolved |
+| ML anomaly detection | Descriptive workload-pattern analysis |
+| DGCA compliance certification | Not established |
+| Real airline dispatch integration | Not available |
+
+### Screening Coverage
+
+The V3 roster accounts for 714,613 eligible flight records, including 557,992 complete proposed assignments and 156,621 held flights.
+
+These population counts are **not equivalent to 714,613 completed DGCA screenings**.
+
+The existing CrewSafe Intelligence module performs crew-specific duty analysis. Full-flight historical FDTL compliance has not been established for the entire population.
+
+### Data Quality Considerations
+
+- Estimated timings should not be represented as actual flight block times.
+- Proposed rosters should not be represented as verified crew assignments.
+- Missing rest or positioning history must remain visible as an evidence gap.
+- An ML anomaly score must not be treated as a medical or operational fatigue determination.
+- Rule-engine calculations require independent verification before any real-world safety use.
 
 ---
 
-## 👤 Author & Acknowledgments
+## 💼 Business Applications
 
-* **Project Architect:** Data Analytics & AI Specialist
-* **Domain Context:** Modeled after real-world operations, financial disclosures, and scheduling guidelines of **InterGlobe Aviation Limited (IndiGo 6E)**.
-* **Regulations Reference:** Directorate General of Civil Aviation (DGCA) India — Civil Aviation Requirements (CAR Section 7, Series J, Part I).
+The project illustrates how analytics and AI may support airline decision-making.
+
+| Domain | Analytical Application | Potential Value |
+|---|---|---|
+| Flight Operations | Route and punctuality analysis | Better visibility into operational performance |
+| Crew Scheduling | Proposed roster and duty reconstruction | Easier investigation of assignment patterns |
+| FDTL Planning | Conditional pilot/cabin screening | Earlier identification of issues requiring review |
+| Catering | Demand forecasting | Improved procurement and uplift planning |
+| Cargo | Freight and revenue analytics | More informed cargo network analysis |
+| Ground Handling | Airport SLA comparison | Better visibility into station-level performance |
+| Commercial Analytics | Ancillary revenue and segmentation | More informed business decisions |
+
+These benefits are **potential applications**, not independently measured financial outcomes.
+
+---
+
+## 🔮 Future Enhancements
+
+Possible improvements include:
+
+- Synthetic demonstration databases for fully reproducible GitHub setup
+- Full-flight screening-result indexing
+- Resumable crew-by-crew historical FDTL processing
+- Independent DGCA rule-version verification
+- More complete rest, standby and positioning evidence
+- Improved historical duty reconstruction
+- Automated unit and integration tests
+- CSV and PDF report generation
+- Better screening coverage and evidence-quality dashboards
+- Modular frontend separation and containerized deployment
+- Improved AI Copilot integration with documented analytical sources
+
+---
+
+## 📸 Adding Your Own Screenshots
+
+To display the screenshots in this README:
+
+1. Create a `screenshots` directory in the repository.
+2. Upload PNG or JPG screenshots into that directory.
+3. Use the exact filenames referenced in the Markdown images.
+4. Commit the screenshots and README changes.
+5. Refresh your GitHub repository page.
+
+Example:
+
+```markdown
+![CrewSafe AI Overview](screenshots/crewsafe-overview.png)
+```
+
+Screenshots should use synthetic or privacy-safe records. Blur or replace any confidential employee, payroll or operational details before publishing.
+
+You can remove screenshot sections for features that are not yet ready to publish.
+
+---
+
+## 👤 Author and Acknowledgments
+
+**Project:** IndiGo 6E — Enterprise Aviation Analytics & Operations Command Suite
+
+**Developer:** YOUR NAME
+
+**Focus Areas:** Aviation Analytics, Business Intelligence, Data Engineering, Machine Learning, Generative AI and Crew Operations Research
+
+### Acknowledgments
+
+- Microsoft Power BI
+- Snowflake
+- Amazon Web Services
+- Python and scikit-learn
+- Directorate General of Civil Aviation (DGCA) — publicly available regulatory reference materials
+- Publicly available aviation industry documentation and research
+
+### Intellectual Property Notice
+
+IndiGo and 6E are trademarks associated with InterGlobe Aviation Limited.
+
+This project is an independent educational and portfolio demonstration and does not claim official company affiliation or endorsement.
+
+All third-party datasets, trademarks, logos and referenced materials remain subject to their respective owners' rights.
+
+---
+
+### ⭐ Project Summary
+
+This project demonstrates the application of:
+
+**Business Intelligence + Data Engineering + Machine Learning + Generative AI + Crew Operations Analytics**
+
+to build an integrated aviation-focused analytical portfolio.
+
+Its primary objective is to demonstrate technical problem-solving, data modeling, explainable analytics and responsible AI-assisted decision support in a complex airline operations domain.
+
