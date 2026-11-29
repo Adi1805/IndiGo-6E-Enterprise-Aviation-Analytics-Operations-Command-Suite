@@ -29,19 +29,13 @@ It brings together multiple project components:
 
 ### Enterprise Aviation Analytics Command Suite
 
-![IndiGo 6E Power BI Command Suite](screenshots/powerbi-overview.png)
-
 *Power BI command suite covering airline performance, commercial intelligence and operational analytics.*
 
 ### CrewSafe AI — Airline Crew Operations Dashboard
 
-![CrewSafe AI Dashboard](screenshots/crewsafe-overview.png)
-
 *Python Flask dashboard for exploring proposed crew assignments, flight manifests and crew activity.*
 
 ### DGCA FDTL Screening & AI Intelligence
-
-![CrewSafe FDTL Intelligence](screenshots/crewsafe-fdtl-intelligence.png)
 
 *Reconstructed duty analysis, conditional FDTL screening, explainable findings and delay-impact simulation.*
 
@@ -61,8 +55,7 @@ It brings together multiple project components:
 10. [Installation and Setup](#-installation-and-setup)
 11. [Validation and Limitations](#-validation-and-limitations)
 12. [Business Applications](#-business-applications)
-13. [Future Enhancements](#-future-enhancements)
-14. [Author and Acknowledgments](#-author-and-acknowledgments)
+
 
 ---
 
