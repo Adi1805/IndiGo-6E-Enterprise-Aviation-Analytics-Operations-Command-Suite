@@ -46,13 +46,12 @@ It brings together multiple project components:
 1. [Project Overview](#-project-overview)
 2. [Technology Stack](#-technology-stack)
 3. [Solution Architecture](#-solution-architecture)
-4. [Dataset and Project Scale](#-dataset-and-project-scale)
-5. [Power BI Enterprise Analytics](#-power-bi-enterprise-analytics)
-6. [Cloud Data Engineering and Snowflake AI](#-cloud-data-engineering-and-snowflake-ai)
-7. [CrewSafe AI — Crew Operations Intelligence](#-crewsafe-ai--crew-operations-intelligence)
-8. [AI Copilot and Predictive Analytics](#-ai-copilot-and-predictive-analytics)
-9. [Project Structure](#-project-structure)
-10. [Installation and Setup](#-installation-and-setup)
+3. [Power BI Enterprise Analytics](#-power-bi-enterprise-analytics)
+4. [Cloud Data Engineering and Snowflake AI](#-cloud-data-engineering-and-snowflake-ai)
+5. [CrewSafe AI — Crew Operations Intelligence](#-crewsafe-ai--crew-operations-intelligence)
+6. [AI Copilot and Predictive Analytics](#-ai-copilot-and-predictive-analytics)
+7. [Project Structure](#-project-structure)
+8. [Installation and Setup](#-installation-and-setup)
 
 
 
