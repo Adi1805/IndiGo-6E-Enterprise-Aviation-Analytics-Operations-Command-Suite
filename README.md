@@ -480,7 +480,11 @@ The **6E CarGo** module evaluates air-freight performance across cargo revenue, 
 | Passenger Belly Cargo Revenue Share | 84.68% |
 | Dedicated Freighter Revenue Share | 15.32% |
 
-![6E Cargo and Freight Analytics](screenshots/powerbi-cargo.png)
+<img width="6919" height="3950" alt="Indigo_Data_Analytics-Revenue   Yields_page-0001" src="https://github.com/user-attachments/assets/e624434f-4945-4e70-a83a-a8b3c5864e1c" />
+<img width="6919" height="3950" alt="Indigo_Data_Analytics-Network   Hubs_page-0001" src="https://github.com/user-attachments/assets/bb6c36ae-d272-4b6d-ba28-9cd579896e47" />
+<img width="6919" height="3950" alt="Indigo_Data_Analytics-Fleet   Freighters_page-0001" src="https://github.com/user-attachments/assets/62f95633-ce38-43c0-a07b-66aea9229a3e" />
+<img width="6919" height="3950" alt="Indigo_Data_Analytics-Commodities   Alliances_page-0001" src="https://github.com/user-attachments/assets/725eab77-7599-4f6a-985d-060ad1bbf458" />
+
 
 *End-to-end air-cargo intelligence spanning freight revenue, shipment volumes, network performance, aircraft utilization, and commodity-level yields.*
 
