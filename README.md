@@ -167,99 +167,304 @@ Power BI dashboards and Python-based web interfaces.
 
 ---
 
+ 
 ## 📈 Power BI Enterprise Analytics
 
-The Power BI component focuses on transforming aviation datasets into interactive operational and commercial reports.
+The **IndiGo 6E: Enterprise Aviation Analytics & Operations Command Suite** is a multi-domain Power BI solution designed to provide a unified view of airline operations, fleet strategy, workforce management, commercial performance, and cost optimization.
 
-### 1. Flight Operations & On-Time Performance
+**Reporting Period:** September 2025 – September 2026
 
-Analytical areas include:
+The interactive dashboards combine KPI scorecards, geographic visualizations, trend analysis, financial breakdowns, and operational performance comparisons to support data-driven aviation decision-making.
 
-- Scheduled flight activity
-- Airport and route performance
-- Domestic versus international operations
-- Departure delays and cancellation patterns
-- Aircraft and route-level comparisons
-- Passenger traffic and load factors
+The report is organized into **eight interconnected analytical modules**, with additional subpages for detailed exploration.
 
-![Flight Operations Analytics](screenshots/powerbi-flight-operations.png)
+### 1. 🛫 Executive Cockpit — Airline Performance Overview
 
-*Flight operations analytics with interactive filters and performance measures.*
+The **Executive Cockpit** provides a consolidated, high-level view of airline performance across operational, financial, and network dimensions.
 
-### 2. Crew Workforce & Compensation
+**Key analytical capabilities:**
+- Total revenue, active fleet size, daily flight activity, and network destinations.
+- Monthly revenue trends compared with passenger load factors.
+- Network on-time performance monitoring.
+- Top 10 revenue-generating flight sectors.
+- Revenue contribution from passenger tickets, ancillary services, and 6E CarGo.
+- Year-based filtering for performance comparisons.
 
-This area explores:
+**Key metrics displayed in the report:**
 
-- Pilot and cabin-crew workforce distribution
-- Crew bases and designations
-- Flying and duty-hour metrics
-- Salary and allowance breakdowns
-- Layover-related costs
-- Workforce allocation patterns
+| KPI | Dashboard Value |
+|---|---|
+| Total Revenue | ₹57,789.93 Cr |
+| Total Active Fleet | 414 Aircraft |
+| Average Daily Flights | 2,257 |
+| Network Destinations | 138 |
+| Network On-Time Performance | 85.00% |
 
-![Crew Workforce Analytics](screenshots/powerbi-crew-workforce.png)
+![Flight Operations and Executive Analytics](screenshots/powerbi-flight-operations.png)
 
-*Crew workforce and compensation analytics.*
+*Executive airline performance monitoring, combining revenue trends, network KPIs, load factors, and route-level insights.*
 
-### 3. Air Cargo & Freight Intelligence
+---
 
-The cargo component explores:
+### 2. ✈️ Network & Fleet — Fleet Strategy and Global Connectivity
 
-- Cargo movement and shipment volumes
-- Freight yield
-- Cargo revenue analysis
-- Belly cargo versus dedicated freighter operations
-- Weight and utilization metrics
-- Route and shipment-category comparisons
+The **Network & Fleet** module examines aircraft composition, utilization, fleet economics, network connectivity, and long-term expansion planning.
 
-![Air Cargo Analytics](screenshots/powerbi-cargo.png)
+**Key analytical capabilities:**
 
-*Air cargo performance and freight analytics.*
+**Fleet Economics**
+- Active, operational, and grounded aircraft monitoring.
+- Fleet composition by aircraft family and model.
+- Aircraft age distribution and average fleet age.
+- Greenhouse gas emissions per Available Seat Kilometre (ASK).
+- Fuel-efficient and ICAO Chapter 14-compliant aircraft analysis.
 
-### 4. In-Flight Catering Analytics
+**Order Book & Fleet Expansion**
+- Aircraft order backlog and delivery schedules.
+- Airbus A320neo, A321neo, A321XLR, and A350-900 order analysis.
+- Current versus projected aircraft seating capacity.
+- Fleet growth planning through 2035.
 
-This component analyzes:
+**Network Footprint**
+- Domestic and international destination distribution.
+- Interactive airport connectivity maps.
+- Route distance segmentation.
+- Major hub connectivity and daily departures.
 
-- Catering procurement and uplift
-- Meal demand patterns
-- Buy-on-board performance
-- Menu contribution and profitability
-- Waste and consumption trends
-- Catering performance by route and flight duration
+**Turnaround & Codeshare Connectivity**
+- Global codeshare partner networks.
+- Codeshare destination distribution by geographic region.
+- Alliance affiliations and partnership types.
+- Evolution of the airline's codeshare portfolio.
 
-![Catering Analytics](screenshots/powerbi-catering.png)
-
-*Catering operations and commercial performance.*
-
-### 5. Airport Ground Handling
-
-Analytical areas include:
-
-- Airport turnaround performance
-- Ground handler comparisons
-- Service-level agreement indicators
-- Baggage delivery metrics
-- Domestic and international station performance
-- Vendor performance analysis
-
-![Ground Handling Dashboard](screenshots/powerbi-ground-handling.png)
-
-*Airport station and ground-handling analytics.*
-
-### 6. Network, Fleet & Aircraft Utilization
-
-This component focuses on:
-
-- Fleet composition
-- Aircraft-family comparisons
-- Network coverage
-- Route distribution
-- Capacity and utilization
-- Fleet-planning analytics
+**Key metrics displayed:**
+- 414 active aircraft.
+- 363 operational aircraft and 51 grounded aircraft.
+- Average fleet age of 4.34 years.
+- 863 pending aircraft orders.
+- 13 codeshare partners and 98 codeshare destinations.
 
 ![Network and Fleet Analytics](screenshots/powerbi-network-fleet.png)
 
-*Network and aircraft fleet intelligence.*
+*Fleet composition, aircraft economics, order-book planning, network connectivity, and international codeshare intelligence.*
+
+---
+
+### 3. 👨‍✈️ Crew Operations — Workforce, Qualifications & Payroll
+
+The **Crew Operations** module provides workforce intelligence for pilots and cabin crew, with emphasis on qualifications, fleet allocation, crew basing, experience, and compensation.
+
+**Key analytical capabilities:**
+
+**Crew Workforce & Basing**
+- Pilot and cabin-crew workforce distribution.
+- Captain, Senior First Officer, First Officer, and Junior First Officer rank analysis.
+- Cabin Attendant and Senior Cabin Attendant workforce segmentation.
+- Pilot gender distribution.
+- Crew base distribution across major operating stations.
+- Fleet-specific pilot qualifications, type ratings, and line-release indicators.
+- Pilot flight experience and aircraft-family endorsements.
+
+**Crew Payroll & Compensation**
+- Crew overtime expenditure by flying-hour bands.
+- Relationship between experience, flying hours, and gross salary.
+- Cabin-crew payroll cost composition.
+- Basic pay and additional flying allowances.
+- Domestic layover, standby, deadheading, and foreign-exchange allowances.
+
+**Key metrics displayed:**
+
+| KPI | Dashboard Value |
+|---|---|
+| Total Pilots | 5,786 |
+| Total Cabin Crew | 11,287 |
+| Cabin Attendants | 8,578 |
+| Senior Cabin Attendants | 2,709 |
+| Pilot-to-Aircraft Ratio | 13.98 |
+
+![Crew Workforce and Payroll Analytics](screenshots/powerbi-crew-workforce.png)
+
+*Pilot and cabin-crew workforce intelligence, including qualifications, crew basing, flying-hour trends, and compensation structures.*
+
+---
+
+### 4. 🍱 Catering & GSA — In-Flight Commerce, Sustainability & Sales
+
+The **Catering & GSA** module integrates in-flight catering economics, food waste management, supplier performance, and General Sales Agent (GSA) intelligence.
+
+**Key analytical capabilities:**
+
+**Food Waste, ESG & Inventory Optimization**
+- Monthly meals loaded, sold, and wasted.
+- Food waste performance against service-level targets.
+- Catering-related carbon spoilage indicators.
+- High-volume catering uplift hubs.
+- Gross food-and-beverage revenue versus procurement, handling, taxes, and spoilage costs.
+
+**General Sales Agent Performance**
+- Revenue contribution from international GSA partners.
+- Regional GSA sales distribution.
+- Sales growth drivers and detractors.
+- Station-level quota achievement.
+- GSA partner comparisons and market footprints.
+
+**In-Flight Dining & Catering**
+- Pre-booked versus buy-on-board revenue.
+- Product-wise meal and beverage sales.
+- Revenue contribution by food item.
+- Product portfolio positioning based on contribution and sales volume.
+- IndiGoStretch catering cost and meal-volume comparisons.
+
+**Flight Kitchen Insights**
+- Catering supplier cost and efficiency comparisons.
+- Flight-kitchen service-level performance.
+- Net catering cost per loaded unit.
+- Domestic versus international catering cost trends.
+- Supplier league tables covering catering volume and spending.
+
+![Catering and GSA Analytics](screenshots/powerbi-catering.png)
+
+*Integrated catering cost intelligence, food waste and ESG monitoring, GSA sales performance, and in-flight product profitability analysis.*
+
+---
+
+### 5. 💺 Ancillary Revenue — Commercial Intelligence & Product Optimization
+
+The **Ancillary Revenue** module analyzes non-ticket commercial revenue streams to identify product adoption patterns, revenue yields, and customer spending opportunities.
+
+**Key analytical capabilities:**
+- Ancillary revenue contribution across major product categories.
+- Baggage, seat selection, 6E Prime bundles, assistance, insurance, and 6E Eats.
+- Monthly revenue trends by ancillary product.
+- Ancillary revenue per passenger.
+- Ancillary revenue as a percentage of overall revenue.
+- Digital direct bookings versus online travel agencies and other channels.
+- Ancillary economics by route-distance category.
+- Domestic versus international ancillary revenue.
+- Product adoption and revenue-yield comparisons.
+- Ancillary contribution by aircraft type.
+
+**Key metrics displayed:**
+
+| KPI | Dashboard Value |
+|---|---|
+| Total Ancillary Revenue (excluding cargo) | ₹6,608.50 Cr |
+| Ancillary Revenue per Passenger | ₹573.49 |
+| Ancillary Revenue Percentage | 8.09% |
+
+*Commercial revenue intelligence covering product mix, booking channels, passenger monetization, and route-level ancillary yield.*
+
+---
+
+### 6. 🧳 Ground Handling — Airport Operations & Vendor Performance
+
+The **Ground Handling** module examines ground-service operations across domestic and international airport stations.
+
+**Key analytical capabilities:**
+- Global ground-handling partner network visualization.
+- Self-handled versus outsourced ground-service operations.
+- Regional airport station coverage.
+- Number of ground handlers across international operating regions.
+- Vendor comparisons across airport networks.
+- Aircraft turnaround service-level targets.
+- Last-baggage-delivery performance benchmarks.
+- Ground handler SLA comparisons.
+
+The dashboard includes comparisons involving ground-service providers such as Agile Airport Services, dnata, Menzies Aviation, Celebi Aviation, SATS, and other international airport-handling partners.
+
+![Ground Handling Analytics](screenshots/powerbi-ground-handling.png)
+
+*Airport ground-handling network analysis, vendor coverage, aircraft turnaround benchmarks, and baggage-delivery service-level monitoring.*
+
+---
+
+### 7. 🏨 Crew Layovers — Accommodation & Cost Intelligence
+
+The **Crew Layovers** module focuses on crew accommodation expenditure, overnight-stay patterns, hotel costs, and geographical layover distribution.
+
+**Key analytical capabilities:**
+
+**Layover Cost Intelligence**
+- Total crew layover expenditure.
+- Monthly hotel, transport, and allowance cost trends.
+- Average cost per crew layover.
+- Domestic versus international layover cost composition.
+- Pilot versus cabin-crew accommodation expenditure.
+
+**Hotel & Accommodation Analytics**
+- Hotel-wise layover spending rankings.
+- Total room-night consumption.
+- Hotel cost efficiency and average cost per room-night.
+- Monthly accommodation demand by city.
+- Comparison of domestic and international hotels.
+
+**Layover Operations & Geographic Intelligence**
+- Global crew layover destinations.
+- Crew base-to-layover destination flows.
+- Domestic versus international overnight-stay proportions.
+- Most expensive layover destinations.
+- Changes in the relative cost ranking of layover cities over time.
+
+**Key metrics displayed:**
+
+| KPI | Dashboard Value |
+|---|---|
+| Total Layover Spend | ₹612.01 Cr |
+| Average Cost per Layover | ₹68,569.98 |
+| Total Hotel Room-Nights | 4,07,482 |
+| Layover Rate | 12.34% |
+
+*Crew accommodation and layover intelligence, combining expenditure analysis, hotel rankings, geographic movement patterns, and cost efficiency.*
+
+---
+
+### 8. 📦 6E CarGo — Freight Revenue, Network & Yield Intelligence
+
+The **6E CarGo** module evaluates air-freight performance across cargo revenue, shipment demand, fleet utilization, network connectivity, and commodity categories.
+
+**Key analytical capabilities:**
+
+**Revenue & Yields**
+- Cargo revenue and freight billing composition.
+- Fuel surcharges, terminal handling, special handling, and promotional discounts.
+- Express versus general cargo revenue trends.
+- Monthly cargo demand and seasonality.
+- Actual versus volumetric chargeable weight.
+- Revenue yield by cargo product and commodity.
+
+**Cargo Network & Hubs**
+- Cargo gateway and hub connectivity.
+- Regional bonded cargo movement.
+- Domestic-to-international cargo network flows.
+- Interline freight connectivity through major gateways.
+
+**Fleet & Freighters**
+- Passenger belly cargo versus dedicated freighter revenue.
+- Cargo contribution by aircraft type.
+- Aircraft-specific freight revenue and yield comparisons.
+- Dedicated freighter route networks.
+- Monthly freighter utilization.
+
+**Commodities & Alliances**
+- Cargo partner performance by gateway.
+- Pharmaceutical and temperature-sensitive cargo.
+- Dangerous goods and specialized freight.
+- Perishables, valuable cargo, live animals, and aircraft-on-ground spares.
+- Commodity volume versus pricing power.
+- Interline partner revenue and international beyond-hub corridors.
+
+**Key metrics displayed:**
+
+| KPI | Dashboard Value |
+|---|---|
+| Total Cargo Revenue | ₹2,518.42 Cr |
+| Total Freight Carried | 4,55,930 Metric Tonnes |
+| Passenger Belly Cargo Revenue Share | 84.68% |
+| Dedicated Freighter Revenue Share | 15.32% |
+
+![6E Cargo and Freight Analytics](screenshots/powerbi-cargo.png)
+
+*End-to-end air-cargo intelligence spanning freight revenue, shipment volumes, network performance, aircraft utilization, and commodity-level yields.*
 
 ---
 
