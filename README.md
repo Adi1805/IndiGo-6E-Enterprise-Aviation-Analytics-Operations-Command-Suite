@@ -90,9 +90,7 @@ Apply machine learning and natural-language interfaces to selected analytical pr
 
 Use a proposed roster to investigate crew assignments, operating movements, positioning and FDTL planning constraints.
 
-**5. Make analytical findings explainable**
 
-Present the reason behind a screening result, including data limitations and supporting evidence.
 
 ---
 
