@@ -200,7 +200,8 @@ The **Executive Cockpit** provides a consolidated, high-level view of airline pe
 | Network Destinations | 138 |
 | Network On-Time Performance | 85.00% |
 
-![Flight Operations and Executive Analytics](screenshots/powerbi-flight-operations.png)
+
+<img width="2047" height="1177" alt="Indigo_Executive_Overview_Under_10MB" src="https://github.com/user-attachments/assets/945f7510-441c-4a7d-8a14-ec76fbde1531" />
 
 *Executive airline performance monitoring, combining revenue trends, network KPIs, load factors, and route-level insights.*
 
@@ -244,7 +245,11 @@ The **Network & Fleet** module examines aircraft composition, utilization, fleet
 - 863 pending aircraft orders.
 - 13 codeshare partners and 98 codeshare destinations.
 
-![Network and Fleet Analytics](screenshots/powerbi-network-fleet.png)
+<img width="6919" height="3950" alt="Indigo_Data_Analytics-Network   Fleet-Fleet Economics_page-0001" src="https://github.com/user-attachments/assets/30db23ed-80c8-47dc-8037-2f0a6b95d537" />
+<img width="6919" height="3950" alt="Indigo_Data_Analytics-Network   Fleet-Codeshare Partners_page-0001" src="https://github.com/user-attachments/assets/d1adfc9c-25cd-4dca-8690-14a250f866ff" />
+<img width="6919" height="3950" alt="Indigo_Data_Analytics-Network   Fleet-Network Footprint_page-0001" src="https://github.com/user-attachments/assets/17cc351c-72e2-436f-bebf-ec2ff7b24682" />
+
+
 
 *Fleet composition, aircraft economics, order-book planning, network connectivity, and international codeshare intelligence.*
 
