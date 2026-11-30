@@ -836,25 +836,13 @@ The current published Python code is database-dependent. It cannot provide a com
 ---
 
 
-## 📸 Adding Your Own Screenshots
+## 📸 Additional Screenshots
 
-To display the screenshots in this README:
+<img width="1534" height="761" alt="Indigo Power BI AWS" src="https://github.com/user-attachments/assets/7d5436ce-fc41-458d-96d3-4876b0ce807a" />
+<img width="1533" height="722" alt="Indigo AWS Image 2" src="https://github.com/user-attachments/assets/836e25f8-51a7-4d62-aedc-cbfa33dfb91f" />
+<img width="1057" height="604" alt="IndiGo Project Snowflake Image" src="https://github.com/user-attachments/assets/4f366e47-91f7-4e7e-8110-95f1f902163a" />
+<img width="1186" height="634" alt="IndiGo Project Snowflake Image 2" src="https://github.com/user-attachments/assets/d976ccdb-86d0-4add-b070-ab65efb31699" />
 
-1. Create a `screenshots` directory in the repository.
-2. Upload PNG or JPG screenshots into that directory.
-3. Use the exact filenames referenced in the Markdown images.
-4. Commit the screenshots and README changes.
-5. Refresh your GitHub repository page.
-
-Example:
-
-```markdown
-![CrewSafe AI Overview](screenshots/crewsafe-overview.png)
-```
-
-Screenshots should use synthetic or privacy-safe records. Blur or replace any confidential employee, payroll or operational details before publishing.
-
-You can remove screenshot sections for features that are not yet ready to publish.
 
 ---
 
