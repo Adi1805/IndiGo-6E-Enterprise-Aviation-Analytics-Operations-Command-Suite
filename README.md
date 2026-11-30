@@ -287,7 +287,8 @@ The **Crew Operations** module provides workforce intelligence for pilots and ca
 | Senior Cabin Attendants | 2,709 |
 | Pilot-to-Aircraft Ratio | 13.98 |
 
-![Crew Workforce and Payroll Analytics](screenshots/powerbi-crew-workforce.png)
+<img width="6919" height="3950" alt="Indigo_Data_Analytics-Crew Workforce   Basing_page-0001" src="https://github.com/user-attachments/assets/15eafb8b-f7fa-49d7-b6af-df9ee3b0a491" />
+<img width="6919" height="3950" alt="Indigo_Data_Analytics-Crew Payroll_page-0001" src="https://github.com/user-attachments/assets/c4556c0f-2a8a-4932-888c-a18ff1eb4a9f" />
 
 *Pilot and cabin-crew workforce intelligence, including qualifications, crew basing, flying-hour trends, and compensation structures.*
 
@@ -327,7 +328,10 @@ The **Catering & GSA** module integrates in-flight catering economics, food wast
 - Domestic versus international catering cost trends.
 - Supplier league tables covering catering volume and spending.
 
-![Catering and GSA Analytics](screenshots/powerbi-catering.png)
+<img width="7169" height="4107" alt="Indigo_Data_Analytics-Food Waste_page-0001 (4)" src="https://github.com/user-attachments/assets/f85178b0-5c9b-4d83-adb0-9026971580d9" />
+<img width="7169" height="4107" alt="Indigo_Data_Analytics-GSA Performance_page-0001" src="https://github.com/user-attachments/assets/4d8abeb0-497b-445c-a8f8-d64ee6cc857b" />
+<img width="7169" height="4107" alt="Indigo_Data_Analytics-Inflight Dining   Catering_page-0001" src="https://github.com/user-attachments/assets/9fe43fd2-3950-41c1-a21a-5be86f1c2e95" />
+<img width="7169" height="4107" alt="Indigo_Data_Analytics-Flight Kitchen Insights_page-0001" src="https://github.com/user-attachments/assets/2d5422d0-3917-48a5-82af-17539f8269a8" />
 
 *Integrated catering cost intelligence, food waste and ESG monitoring, GSA sales performance, and in-flight product profitability analysis.*
 
@@ -357,6 +361,10 @@ The **Ancillary Revenue** module analyzes non-ticket commercial revenue streams 
 | Ancillary Revenue per Passenger | ₹573.49 |
 | Ancillary Revenue Percentage | 8.09% |
 
+
+<img width="6919" height="3950" alt="Indigo_Data_Analytics-Revenue Intelligence_page-0001" src="https://github.com/user-attachments/assets/55435916-e72f-432b-a7b8-ed9c0ce31a5e" />
+<img width="6919" height="3950" alt="Indigo_Data_Analytics-Product Adoption   Route Optimization_page-0001" src="https://github.com/user-attachments/assets/a3052628-b2c4-4e54-a1a8-2f584dce9d6d" />
+
 *Commercial revenue intelligence covering product mix, booking channels, passenger monetization, and route-level ancillary yield.*
 
 ---
@@ -377,7 +385,8 @@ The **Ground Handling** module examines ground-service operations across domesti
 
 The dashboard includes comparisons involving ground-service providers such as Agile Airport Services, dnata, Menzies Aviation, Celebi Aviation, SATS, and other international airport-handling partners.
 
-![Ground Handling Analytics](screenshots/powerbi-ground-handling.png)
+<img width="6919" height="3950" alt="Indigo_Data_Analytics-Ground Handling_page-0001" src="https://github.com/user-attachments/assets/7c3eda13-ffaf-4fb5-9689-d1fbbd63bbbe" />
+
 
 *Airport ground-handling network analysis, vendor coverage, aircraft turnaround benchmarks, and baggage-delivery service-level monitoring.*
 
@@ -418,6 +427,10 @@ The **Crew Layovers** module focuses on crew accommodation expenditure, overnigh
 | Average Cost per Layover | ₹68,569.98 |
 | Total Hotel Room-Nights | 4,07,482 |
 | Layover Rate | 12.34% |
+
+<img width="6871" height="3950" alt="Indigo_Data_Analytics-Layover Cost Intelligence_page-0001" src="https://github.com/user-attachments/assets/5f7e5951-e208-4b4c-9ffe-6674417cfd3d" />
+<img width="6871" height="3950" alt="Indigo_Data_Analytics-Layover Operations   Geographic Intelligence_page-0001" src="https://github.com/user-attachments/assets/32bc6dc6-4cab-4ec5-8bec-bef2378ad8b1" />
+
 
 *Crew accommodation and layover intelligence, combining expenditure analysis, hotel rankings, geographic movement patterns, and cost efficiency.*
 
