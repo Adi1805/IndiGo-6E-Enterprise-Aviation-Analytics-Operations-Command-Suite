@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "generated_datasets"
 
 ROSTER = (
-    DATA / "CREWSAFE_FAST_ROSTER_V3"
-    / "roster_v3_20261124_103944_083121.sqlite3"
+    DATA / "CREWSAFE_FAST_ROSTER_V6"
+    / "roster_v6_20261129.sqlite3"
 )
 
 FLIGHTS = (
@@ -842,6 +842,9 @@ tr.clickable:hover { background:#f1f6ff; cursor:pointer; }
         <button class="nav-item" data-view="audit">
             <span>⬡</span> FDTL Review
         </button>
+        <button class="nav-item" data-view="catering">
+            <span>&#127860;</span> AI Catering Optimizer
+        </button>
     </nav>
 
     <div class="sidebar-bottom">
@@ -1130,7 +1133,24 @@ tr.clickable:hover { background:#f1f6ff; cursor:pointer; }
             </div>
         </section>
 
-        <div class="footer-note">
+        
+        <!-- AI CATERING OPTIMIZER -->
+        <section class="section" id="view-catering">
+            <iframe
+                src="/catering-optimizer"
+                title="6E AI Catering Optimizer"
+                loading="lazy"
+                style="
+                    width:100%;
+                    height:1150px;
+                    border:0;
+                    border-radius:16px;
+                    background:white;
+                "
+            ></iframe>
+        </section>
+
+<div class="footer-note">
             CrewSafe AI · Local planning prototype ·
             No live dispatch, booking or DGCA approval connection
         </div>
@@ -1206,6 +1226,9 @@ function showError(message) {
 }
 
 const titles = {
+    catering:["AI Catering Optimizer",
+        "Demand forecasting, uplift and waste intelligence."],
+
     overview:["Operations Overview","Understand the assigned roster at a glance."],
     flights:["Flight Roster Explorer","Find a flight and inspect its complete operating team."],
     crew:["Crew Directory","Search source crew profiles and their roster movements."],
@@ -2773,6 +2796,14 @@ def _dgca_inject_dashboard_navigation(response):
 
     return response
 
+# Full V3 FDTL screening integration
+from crewsafe_full_fdtl_dashboard import register_full_fdtl_dashboard
+
+register_full_fdtl_dashboard(app)
+
+from catering_optimizer_v5 import register_catering_optimizer
+
+register_catering_optimizer(app)
 
 if __name__ == "__main__":
     print("\nCREWSAFE AI - OPERATIONS COMMAND CENTER")
