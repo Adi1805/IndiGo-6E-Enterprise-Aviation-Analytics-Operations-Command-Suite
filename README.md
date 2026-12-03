@@ -1000,16 +1000,48 @@ The wider aviation analytics project also explores other AI applications.
 
 These are separate project components and may be published independently of the CrewSafe repository.
 
-### 1. IndiGo 6E AI Copilot
+### 1. CrewSafe AI
 
-A conversational analytics application intended to make airline metrics easier to explore through natural-language questions.
+A locally hosted aviation operations and crew management decision-support application.
+
+Key capabilities include:
+
+- Flight-level pilot and cabin crew assignment.
+- Crew workforce directory and operational records.
+- Aircraft and crew qualification screening.
+- Flight Duty Period (FDP) and Flight Duty Time Limitation (FDTL) analysis.
+- Multi-sector duty and rest-period screening.
+- Crew fatigue-risk identification.
+- Airport continuity and crew movement analysis.
+- Regulatory rule-based decision support.
+
+The application is designed as an independent planning prototype and is not an approved airline dispatch, crew scheduling or regulatory compliance system.
+
+### 2. 6E Copilot — Generative AI Aviation Analytics
+
+A conversational analytics assistant that enables users to explore aviation datasets through natural-language questions.The Copilot connects to 15 analytical datasets and combines Generative AI with validated local analytical queries.
+
+Key capabilities include:
+
+- Natural-language business questions.
+- Automatic dataset and analytical measure selection.
+- Validated SQL-based calculations using DuckDB.
+- Context-aware follow-up questions.
+- Automatic selection of appropriate visualizations.
+- Revenue, network, fleet, catering, crew and cargo analytics.
+- Cross-dataset analytical requests.
+- Indian currency and number formatting.
+- Business insights derived from calculated dataset results.
+
+The Copilot automatically selects suitable visualizations, including bar charts, line charts, pie charts and analytical tables, wherever supported by the question and available data.Users are not required to explicitly specify a chart type.
 
 Example questions:
 
-- What is the average on-time performance across selected routes?
-- How does ancillary revenue vary between flight segments?
-- Which stations show higher turnaround times?
-- How do aircraft families compare by utilization?
+- Which are the top 10 revenue-generating routes?
+- How have monthly meal sales and food wastage changed?
+- What percentage of flights is operated by each aircraft model?
+- Which crew bases have the highest number of pilots and cabin crew?
+- How has monthly cargo revenue performed throughout 2026?
 
 The project explores LLM-powered responses alongside data-backed statistical analysis.
 
@@ -1018,24 +1050,69 @@ The project explores LLM-powered responses alongside data-backed statistical ana
 <img width="1907" height="911" alt="Copilot Image 3" src="https://github.com/user-attachments/assets/897d2a2d-5316-4683-a058-d0b960f69b60" />
 <img width="1876" height="696" alt="Copilot Image 4" src="https://github.com/user-attachments/assets/2a12b134-ea99-4181-92b4-07960e451f98" />
 
+### 3. Catering Waste Optimizer
 
+An integrated catering decision-support application combining Machine Learning, passenger purchase simulation, inventory optimization and commercial analytics.
 
+The catering platform contains six analytical sections:
 
+- AI Demand Planner
+- Performance Cockpit
+- Commercial & Suppliers
+- Flight Catering Explorer
+- Inventory & Business Impact
+- Historical Demand Analysis
 
-### 2. Catering Waste Optimizer
+#### AI Demand Planner
 
-A predictive machine-learning component exploring catering demand estimation.
+Users can enter a flight number, departure date, route, aircraft model and total passenger count to generate a flight-specific catering plan.
 
-Potential model features include:
+The system evaluates:
 
-- Route and sector duration
-- Passenger volume
-- Departure time
-- Meal service window
-- Historical consumption patterns
-- Catering uplift quantity
+- Estimated purchasing passengers.
+- Passenger purchase behaviour.
+- Additional snack purchases.
+- Super Bowl and Munchies demand.
+- Hot and cold beverage demand.
+- Estimated pre-booked and fare-included meal beverage requirements.
+- Aircraft-specific service eligibility.
+- Meal-period and seasonal beverage preferences.
+- Recommended food and beverage inventory.
 
-The project explores Random Forest regression as a forecasting approach.
+#### Beverage Preparation & Galley Inventory Intelligence
+
+The system distinguishes between finished food products, onboard beverage servings and the physical materials required to prepare beverages.
+
+The preparation engine calculates:
+
+- Tea and coffee preparation ingredients.
+- Hot chocolate and cappuccino mixes.
+- Tea bag requirements.
+- Cold beverage volumes.
+- Supplier pack and container quantities.
+- Serving cups and stirrers.
+- Estimated hot preparation water requirements.
+
+#### Catering Inventory & Commercial Optimization
+
+The optimization engine evaluates:
+
+- Product availability.
+- Expected inventory shortages.
+- Whole-pack procurement expenditure.
+- Inventory recovery assumptions.
+- Aircraft-specific modeled storage allowances.
+- Inventory weight and volume.
+- Cabin crew service workload.
+- Conditional packaged snack replenishment.
+
+Three configurable commercial strategies are supported:
+
+1. Profit Focused
+2. Balanced Catering
+3. Service Focused
+
+Balanced Catering is used as the default strategy.
 
 <img width="1897" height="912" alt="Catering Image 1" src="https://github.com/user-attachments/assets/5594107d-b020-4290-ac64-4a3676cbab8d" />
 <img width="1912" height="912" alt="Catering Image 2" src="https://github.com/user-attachments/assets/3908b063-22ad-4794-8e58-c5c52beab6b7" />
@@ -1050,34 +1127,88 @@ Any waste-reduction percentage or financial saving should be supported by a clea
 
 ## 📁 Project Structure
 
-The current CrewSafe application uses the following core source files:
+The 6E Enterprise Aviation Analytics & Operations Command Suite integrates Business Intelligence, Data Engineering, Machine Learning, Generative AI, Agentic AI and mathematical optimization within a unified aviation analytics ecosystem.
+
+The application consists of three complementary components:
+
+- Enterprise Aviation Analytics Dashboard — Microsoft Power BI
+- CrewSafe AI — Aviation Operations & Decision-Support Application
+- 6E Copilot — Conversational Aviation Analytics Assistant
+
+The following structure represents the integrated local application and its principal source modules.
 
 ```text
 6E-Aviation-Analytics/
 │
 ├── crewsafe_indigo_dashboard.py
+├── crewsafe_full_fdtl_dashboard.py
 ├── crewsafe_dgca_intelligence_v2.py
 ├── dgca_pilot_rules_v58.py
 ├── dgca_cabin_rules_v58.py
 ├── flight_data_validation_v58.py
 ├── payroll_calibration_v58.py
 │
+├── crewsafe_6e_copilot_embed.py
+├── copilot15_engine.py
+├── copilot15_conversation.py
+├── copilot15_local_intents.py
+├── copilot15_indian_format.py
+├── copilot_schema.json
+│
+├── catering_optimizer_v5.py
+├── catering_future_forecast.py
+├── catering_model_store.py
+├── catering_demand_v2.py
+├── catering_inventory_v3.py
+├── catering_unified_planner.py
+├── catering_beverage_supplies.py
+├── catering_purchase_scenario.py
+├── catering_purchase_scenario_v33.py
+├── catering_pack_optimizer.py
+├── catering_business_impact_v3.py
+├── historical_demand_history.py
+│
+├── beverage_supply_config.json
+├── purchase_scenario_config.json
+├── purchase_scenario_v33_config.json
+│
+├── train_catering_full_history.py
+├── train_catering_demand_v2.py
+├── build_catering_v3_phase2.py
+├── build_catering_v3_phase3.py
+├── build_catering_v3_phase4.py
+│
+├── selftest_unified_planner.py
+├── selftest_beverage_supplies.py
+├── selftest_purchase_v33.py
+├── selftest_passenger_input.py
+├── selftest_copilot_chart_repair.py
+├── audit_purchase_scenario_v33.py
+│
 ├── screenshots/
-│   ├── powerbi-overview.png
-│   ├── powerbi-flight-operations.png
-│   ├── powerbi-crew-workforce.png
-│   ├── powerbi-cargo.png
-│   ├── powerbi-catering.png
-│   ├── powerbi-ground-handling.png
+│   ├── powerbi-executive-cockpit.png
 │   ├── powerbi-network-fleet.png
-│   ├── crewsafe-overview.png
+│   ├── powerbi-crew-operations.png
+│   ├── powerbi-crew-payroll.png
+│   ├── powerbi-catering-gsa.png
+│   ├── powerbi-ancillary-revenue.png
+│   ├── powerbi-ground-handling.png
+│   ├── powerbi-crew-layovers.png
+│   ├── powerbi-cargo.png
 │   ├── crewsafe-flight-roster.png
 │   ├── crewsafe-crew-directory.png
-│   ├── crewsafe-positioning.png
-│   ├── crewsafe-fdtl-intelligence.png
-│   ├── crewsafe-delay-simulator.png
-│   ├── ai-copilot.png
-│   └── catering-optimizer.png
+│   ├── crewsafe-fdp-fdtl-review.png
+│   ├── copilot-revenue-analytics.png
+│   ├── copilot-fleet-analytics.png
+│   ├── copilot-catering-analytics.png
+│   ├── catering-ai-demand-planner.png
+│   ├── catering-food-loading-plan.png
+│   ├── catering-beverage-preparation.png
+│   ├── catering-performance-cockpit.png
+│   ├── catering-commercial-suppliers.png
+│   ├── catering-flight-explorer.png
+│   ├── catering-inventory-business-impact.png
+│   └── catering-historical-demand.png
 │
 ├── sample_data/
 │   └── README.md
