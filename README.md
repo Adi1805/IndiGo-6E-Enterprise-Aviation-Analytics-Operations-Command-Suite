@@ -1127,161 +1127,186 @@ Any waste-reduction percentage or financial saving should be supported by a clea
 
 ## 📁 Project Structure
 
-The 6E Enterprise Aviation Analytics & Operations Command Suite integrates Business Intelligence, Data Engineering, Machine Learning, Generative AI, Agentic AI and mathematical optimization within a unified aviation analytics ecosystem.
-
-The application consists of three complementary components:
-
-- Enterprise Aviation Analytics Dashboard — Microsoft Power BI
-- CrewSafe AI — Aviation Operations & Decision-Support Application
-- 6E Copilot — Conversational Aviation Analytics Assistant
-
-The following structure represents the integrated local application and its principal source modules.
+The repository follows a modular structure, organizing the Enterprise Aviation Analytics Dashboard and AI-powered aviation application into distinct functional components.
 
 ```text
-6E-Aviation-Analytics/
+IndiGo-6E-Enterprise-Aviation-Analytics-Operations-Command-Suite/
 │
-├── crewsafe_indigo_dashboard.py
-├── crewsafe_full_fdtl_dashboard.py
-├── crewsafe_dgca_intelligence_v2.py
-├── dgca_pilot_rules_v58.py
-├── dgca_cabin_rules_v58.py
-├── flight_data_validation_v58.py
-├── payroll_calibration_v58.py
+├── Indigo-AI-Application/
+│   │
+│   ├── 6E Copilot/
+│   ├── AI Catering Optimizer/
+│   ├── Configuration Files/
+│   ├── Core dashboard & CrewSafe AI/
+│   ├── Testing & validation/
+│   └── Training & inventory pipeline/
 │
-├── crewsafe_6e_copilot_embed.py
-├── copilot15_engine.py
-├── copilot15_conversation.py
-├── copilot15_local_intents.py
-├── copilot15_indian_format.py
-├── copilot_schema.json
-│
-├── catering_optimizer_v5.py
-├── catering_future_forecast.py
-├── catering_model_store.py
-├── catering_demand_v2.py
-├── catering_inventory_v3.py
-├── catering_unified_planner.py
-├── catering_beverage_supplies.py
-├── catering_purchase_scenario.py
-├── catering_purchase_scenario_v33.py
-├── catering_pack_optimizer.py
-├── catering_business_impact_v3.py
-├── historical_demand_history.py
-│
-├── beverage_supply_config.json
-├── purchase_scenario_config.json
-├── purchase_scenario_v33_config.json
-│
-├── train_catering_full_history.py
-├── train_catering_demand_v2.py
-├── build_catering_v3_phase2.py
-├── build_catering_v3_phase3.py
-├── build_catering_v3_phase4.py
-│
-├── selftest_unified_planner.py
-├── selftest_beverage_supplies.py
-├── selftest_purchase_v33.py
-├── selftest_passenger_input.py
-├── selftest_copilot_chart_repair.py
-├── audit_purchase_scenario_v33.py
-│
-├── screenshots/
-│   ├── powerbi-executive-cockpit.png
-│   ├── powerbi-network-fleet.png
-│   ├── powerbi-crew-operations.png
-│   ├── powerbi-crew-payroll.png
-│   ├── powerbi-catering-gsa.png
-│   ├── powerbi-ancillary-revenue.png
-│   ├── powerbi-ground-handling.png
-│   ├── powerbi-crew-layovers.png
-│   ├── powerbi-cargo.png
-│   ├── crewsafe-flight-roster.png
-│   ├── crewsafe-crew-directory.png
-│   ├── crewsafe-fdp-fdtl-review.png
-│   ├── copilot-revenue-analytics.png
-│   ├── copilot-fleet-analytics.png
-│   ├── copilot-catering-analytics.png
-│   ├── catering-ai-demand-planner.png
-│   ├── catering-food-loading-plan.png
-│   ├── catering-beverage-preparation.png
-│   ├── catering-performance-cockpit.png
-│   ├── catering-commercial-suppliers.png
-│   ├── catering-flight-explorer.png
-│   ├── catering-inventory-business-impact.png
-│   └── catering-historical-demand.png
-│
-├── sample_data/
-│   └── README.md
-│
-├── requirements.txt
-├── .gitignore
+├── Indigo_Data_Analytics (Power BI Portfolio)
 └── README.md
 ```
 
-Only include files and screenshots that are actually being published.
+### Module Description
 
-The broader Power BI, cloud SQL, AI Copilot and catering modules can be added to the repository later if their source files are available and appropriate for public release.
+| Module | Description |
+|---|---|
+| 6E Copilot | Generative AI-powered conversational aviation analytics assistant integrating 15 analytical datasets, natural-language query planning, validated local calculations and automatic data visualization. |
+| AI Catering Optimizer | Machine Learning and simulation-based catering demand planning, passenger purchase behaviour, food and beverage inventory optimization, beverage preparation intelligence and commercial performance analysis. |
+| Configuration Files | Configurable passenger purchase assumptions, beverage preparation recipes, supplier packaging specifications, cost parameters and modeled aircraft resource constraints. |
+| Core dashboard & CrewSafe AI | Main Flask-based aviation operations application integrating flight rosters, crew workforce management, Flight Duty Period (FDP) and Flight Duty Time Limitation (FDTL) screening. |
+| Testing & validation | Automated validation scripts, analytical calculation tests, inventory reconciliation, passenger demand simulation tests and catering scenario audits. |
+| Training & inventory pipeline | Historical demand model training, data preprocessing, product-level inventory simulation, stock policy optimization and conditional aircraft inventory replenishment analysis. |
+| Power BI Portfolio | Comprehensive enterprise aviation business intelligence dashboard covering executive performance, network and fleet strategy, crew operations, catering, ancillary revenue, ground handling, crew layovers and cargo analytics. |
+| README.md | Project documentation, technical architecture, application capabilities, implementation methodology and setup instructions. |
 
+### Repository Scope
+
+The repository showcases selected source code, analytical methodologies, configuration parameters and the technical implementation of the aviation analytics ecosystem.
+
+Large-scale datasets, local databases, trained model binaries, authentication credentials and generated analytical caches are excluded from public distribution.
+
+The application was developed and executed locally using a unified Python environment. Source files are organized into functional directories in this repository for documentation, readability and technical review.
+
+Running the complete application requires compatible local datasets, generated model artifacts and appropriate configuration of Python imports and file paths.
 ---
 
 ## 🚀 Installation and Setup
 
+The IndiGo 6E Enterprise Aviation Analytics & Operations Command Suite consists of a Microsoft Power BI analytics portfolio and an integrated Python-based aviation operations and artificial intelligence application.
+
+The AI application combines CrewSafe AI, 6E Copilot and AI Catering Optimizer within a unified operations dashboard.
+
+
 ### Requirements
+
+#### Software and Development Environment
 
 - Python 3.11 or compatible version
 - Git
+- Microsoft Power BI Desktop
+- Windows PowerShell
+- Google Gemini API key for Generative AI functionality
+
+#### Python Libraries and Frameworks
+
 - Flask
-- scikit-learn
-- Timezone data support for Windows
-- SQLite databases matching the expected CrewSafe schemas
+- Streamlit
+- Pandas
+- NumPy
+- Scikit-learn
+- DuckDB
+- PyArrow
+- Plotly
+- Google Gen AI SDK
+- Joblib
+- Threadpoolctl
+- Timezone data support (tzdata)
+
+#### Data and Model Requirements
+
+- SQLite databases matching the CrewSafe application schemas.
+- Compatible CSV and Parquet aviation datasets.
+- Trained Machine Learning model artifacts.
+- Catering inventory optimization outputs.
+- Passenger purchase and beverage preparation configuration files.
+
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/6E-Aviation-Analytics.git
-cd 6E-Aviation-Analytics
+git clone https://github.com/Adi1805/IndiGo-6E-Enterprise-Aviation-Analytics-Operations-Command-Suite.git
+
+cd IndiGo-6E-Enterprise-Aviation-Analytics-Operations-Command-Suite
 ```
 
-Replace `YOUR_USERNAME` with your GitHub username and use your actual repository name.
 
-### 2. Create a Virtual Environment
+### 2. Prepare the Application Directory
 
-For Windows PowerShell:
+The Python source files are organized into six functional directories for readability, documentation and technical review.
+
+```text
+Indigo-AI-Application/
+│
+├── 6E Copilot/
+├── AI Catering Optimizer/
+├── Configuration Files/
+├── Core dashboard & CrewSafe AI/
+├── Testing & validation/
+└── Training & inventory pipeline/
+```
+
+The original local application uses direct Python imports and shared file paths.
+
+Before running the application, copy the required Python modules and configuration files from these directories into a common local working directory, preserving their original filenames.
+
+Alternatively, the Python imports and file paths may be refactored to support the published directory structure.
+
+The published repository is primarily intended for portfolio demonstration and technical review.
+
+
+### 3. Create a Virtual Environment
+
+Open a terminal inside the prepared local application directory.
+
+#### Windows PowerShell
 
 ```powershell
 python -m venv .venv
+
 .\.venv\Scripts\Activate.ps1
 ```
 
-For macOS/Linux:
+#### macOS / Linux
 
 ```bash
 python3 -m venv .venv
+
 source .venv/bin/activate
 ```
 
-### 3. Install Dependencies
+The application was primarily developed in a Windows environment. Additional file-path configuration may be required on other operating systems.
+
+
+### 4. Install Dependencies
+
+Upgrade pip:
+
+```bash
+python -m pip install --upgrade pip
+```
+
+If a compatible `requirements.txt` file is available, execute:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-A minimal requirements file for the uploaded CrewSafe modules is:
+Alternatively, install the principal application dependencies:
 
-```text
-Flask
-scikit-learn
-tzdata
+```bash
+python -m pip install flask streamlit pandas numpy scikit-learn duckdb pyarrow plotly google-genai joblib threadpoolctl tzdata
 ```
 
-### 4. Configure Local Data
+Exact dependency versions should be aligned with the environment used to generate the trained Machine Learning model artifacts.
 
-The current dashboard expects three local SQLite databases:
+
+### 5. Configure CrewSafe AI Local Databases
+
+The CrewSafe AI application requires compatible local SQLite databases supporting:
+
+- Flight-level pilot and cabin crew assignments.
+- Crew workforce information.
+- Aircraft and crew qualification records.
+- Flight data validation.
+- Crew duty and rest-period records.
+- FDP and FDTL screening.
+
+The expected local database organization includes:
 
 ```text
 generated_datasets/
-├── CREWSAFE_FAST_ROSTER_V3/
-│   └── roster_v3_20261124_103944_083121.sqlite3
+│
+├── CREWSAFE_FAST_ROSTER_V6/
+│   └── Crew roster SQLite database
 │
 ├── flight_validation_v58/
 │   └── flight_validation_v58.sqlite3
@@ -1290,39 +1315,290 @@ generated_datasets/
     └── crew_safety.sqlite3
 ```
 
-**These databases are not included in the public repository.**
+The exact roster database filename and directory paths must match the configuration defined in the application source code.
 
-A runnable public demonstration requires independently prepared, appropriately licensed or synthetic databases with compatible schemas.
+**The complete local SQLite databases are not included in the public repository.**
 
-Do not upload private employee data, payroll records, confidential operational datasets or unrestricted copies of internal databases.
+A functional demonstration requires compatible synthetic or appropriately licensed datasets.
 
-### 5. Run the CrewSafe Dashboard
 
-```bash
-python crewsafe_indigo_dashboard.py
+### 6. Configure the 6E Copilot Analytical Datasets
+
+The 6E Copilot connects to 15 analytical datasets covering airline operations, commercial performance, workforce management, catering, network strategy and cargo intelligence.
+
+```text
+FACT_FLIGHT_OPERATIONS.csv
+FACT_CREW_DUTY.csv
+FACT_CREW_MONTHLY_PAYROLL.csv
+FACT_CATERING.csv
+FACT_CARGO.csv
+FACT_CODESHARE_DESTINATIONS.csv
+FACT_GROUND_HANDLER.csv
+
+DIM_PILOT.csv
+DIM_CABIN_CREW.csv
+DIM_DATE.csv
+DIM_DESTINATIONS.csv
+DIM_FLEET.csv
+DIM_FLEET_ORDER_BOOK.csv
+DIM_GSA.csv
+DIM_TURNAROUND.csv
 ```
 
-Open:
+Configure the local dataset directory according to the paths expected by `copilot15_engine.py`.
+
+Generate the optimized analytical cache:
+
+```powershell
+python -u copilot15_engine.py --build
+```
+
+The analytical engine converts compatible CSV datasets into optimized Parquet files for efficient local query execution using DuckDB.
+
+The generated analytical cache is maintained locally and is not included in the public repository.
+
+This architecture supports:
+
+- Natural-language aviation analytics.
+- Validated analytical query execution.
+- Cross-dataset business analysis.
+- Automatic selection of appropriate visualizations.
+- Context-aware conversational queries.
+- Indian currency and number formatting.
+
+
+### 7. Configure the Google Gemini API Key
+
+The 6E Copilot uses Google Gemini for Generative AI-powered natural-language analytical planning.
+
+Obtain an API key from:
+
+[Google AI Studio](https://aistudio.google.com/apikey)
+
+Configure the API key in the PowerShell session used to launch the Copilot:
+
+```powershell
+$env:GEMINI_API_KEY = Read-Host "Enter Gemini API key"
+```
+
+Enter a valid Gemini API key when prompted.
+
+The API supports natural-language interpretation and analytical query planning, while numerical calculations are performed through the local validated analytical engine.
+
+**Never publish API keys, authentication credentials or sensitive configuration information on GitHub.**
+
+
+### 8. Configure AI Catering Optimizer V3.3
+
+The AI Catering Optimizer requires compatible historical catering data, trained Machine Learning models, product-level inventory profiles and generated optimization artifacts.
+
+The principal local data and model structure includes:
+
+```text
+Fact_Catering_Enhanced_IndiGo_Realistic.parquet
+
+catering_models/
+├── full_history_v1.joblib
+└── demand_v2.joblib
+
+catering_v3_phase2/
+├── historical_menu_catalogue.csv
+├── flight_manifest.parquet
+├── sku_scenario_ledger.parquet
+└── phase2_report.json
+
+catering_v3_phase3/
+├── optimized_group_stock_policy.csv
+├── sku_comparison.csv
+└── phase3_report.json
+
+catering_v3_phase4_weekdayfix/
+├── hypothetical_rotation_pairs.csv
+├── sku_carryover_summary.csv
+└── phase4_report.json
+```
+
+The application also uses configuration files containing:
+
+- Passenger purchase behaviour assumptions.
+- Meal-period and seasonal beverage preferences.
+- Beverage preparation recipes.
+- Supplier packaging specifications.
+- Procurement cost assumptions.
+- Aircraft-specific modeled inventory limits.
+- Galley storage and weight allowances.
+- Cabin crew service-time assumptions.
+
+The catering platform was developed using:
+
+- 723,400 modeled historical catering records.
+- A 13-month analytical reference period.
+- 21 modeled food and beverage products.
+- Approximately 14.9 million simulated product-level inventory records.
+
+The latest V3.3 planner combines historical forecasting infrastructure with passenger purchase simulation, beverage preparation intelligence and constrained inventory optimization.
+
+The complete datasets, trained model binaries and generated inventory records are maintained locally and are not distributed with the public repository.
+
+Only trusted and compatible Machine Learning model artifacts should be loaded.
+
+
+### 9. Run the 6E Copilot
+
+Open the first PowerShell terminal inside the prepared application directory.
+
+Activate the virtual environment:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Ensure the Gemini API key has been configured in this terminal.
+
+Launch the Streamlit-based conversational analytics application:
+
+```powershell
+python -m streamlit run crewsafe_6e_copilot_embed.py --server.address 127.0.0.1 --server.port 8501 --server.headless true
+```
+
+The standalone 6E Copilot interface is available at:
+
+**http://127.0.0.1:8501**
+
+
+### 10. Run the Main IndiGo AI Application
+
+Open a second PowerShell terminal inside the same prepared application directory.
+
+Activate the virtual environment:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Launch the main Flask application:
+
+```powershell
+python -u crewsafe_indigo_dashboard.py
+```
+
+Open the integrated aviation operations dashboard:
 
 **http://127.0.0.1:5070**
 
-### 6. Run the FDTL Intelligence Application Separately (Optional)
+Both terminal processes must remain running to enable the complete integrated application.
 
-The FDTL Intelligence module can also run as a standalone local Flask application:
 
-```bash
-python crewsafe_dgca_intelligence_v2.py
+### 11. Application Navigation
+
+The unified aviation operations dashboard provides five principal application sections.
+
+| Application Section | Functionality |
+|---|---|
+| 6E Copilot | Generative AI-powered conversational analytics, natural-language queries and automatic visualizations |
+| Flight Roster | Flight-level pilot and cabin crew assignments |
+| Crew Directory | Crew profiles, workforce information and operational records |
+| FDP & FDTL Review | Regulatory-informed crew duty, rest-period and fatigue-risk screening |
+| AI Catering Optimizer | Passenger demand simulation, food and beverage planning, inventory optimization and commercial analytics |
+
+The AI Catering Optimizer contains six dedicated analytical sections:
+
+- AI Demand Planner
+- Performance Cockpit
+- Commercial & Suppliers
+- Flight Catering Explorer
+- Inventory & Business Impact
+- Historical Demand Analysis
+
+All these modules are accessible through the integrated application interface.
+
+
+### 12. Local Application Ports
+
+| Application | Framework | Local Port |
+|---|---|---:|
+| IndiGo AI Operations Dashboard | Flask | 5070 |
+| 6E Copilot | Streamlit | 8501 |
+
+The FDP & FDTL Review and AI Catering Optimizer are integrated into the main Flask application.
+
+The Streamlit-based 6E Copilot is embedded within the unified operations dashboard.
+
+
+### 13. Testing and Validation
+
+The project includes automated validation scripts covering analytical calculations, automatic visualization selection, passenger purchase simulation, inventory optimization and beverage preparation.
+
+Once compatible application files and local data are configured, run the available validation scripts:
+
+```powershell
+python selftest_copilot_chart_repair.py
+
+python selftest_unified_planner.py
+
+python selftest_beverage_supplies.py
+
+python selftest_purchase_v33.py
+
+python selftest_passenger_input.py
 ```
 
-Open:
+The latest catering scenario audit can be executed using:
 
-**http://127.0.0.1:5073**
+```powershell
+python -u audit_purchase_scenario_v33.py
+```
 
-When launched through the master dashboard, the FDTL Intelligence module is integrated into the CrewSafe interface.
+The audit generates:
 
-### Important Setup Note
+```text
+catering_v33_scenario_audit.json
+```
 
-The current published Python code is database-dependent. It cannot provide a complete interactive demonstration from source code alone until compatible demonstration data is configured.
+The audit evaluates modeled catering scenarios, including:
+
+- Estimated purchasing passengers.
+- Expected food and beverage demand.
+- Recommended product inventory.
+- Estimated product availability.
+- Whole-pack procurement expenditure.
+- Estimated commercial contribution.
+- Galley inventory weight and storage requirements.
+- Cabin crew service workload.
+
+These tests evaluate software functionality and modeled scenario consistency. They do not establish predictive accuracy against actual IndiGo passenger transactions or operational records.
+
+
+### 🔐 Data Privacy and Security
+
+The following resources are excluded from public distribution:
+
+- API keys and authentication credentials.
+- Private employee and payroll information.
+- Confidential operational datasets.
+- Complete local SQLite databases.
+- Large CSV and Parquet datasets.
+- Generated analytical caches.
+- Trained Machine Learning model binaries.
+- Large product-level inventory simulation files.
+- Sensitive environment-specific configuration.
+
+Public demonstration datasets must be independently prepared, appropriately licensed or synthetic.
+
+
+### 📌 Important Setup Note
+
+This repository is an independent aviation analytics and artificial intelligence portfolio project intended to demonstrate analytical methodologies, software development, Machine Learning, Generative AI, data engineering and mathematical optimization capabilities.
+
+The published source code is dependent on compatible local databases, analytical datasets, trained Machine Learning artifacts and generated optimization outputs.
+
+Additionally, the source files have been organized into functional directories for technical review. Their imports and file paths must be appropriately configured before execution.
+
+Consequently, cloning this repository alone does not provide a fully executable end-to-end demonstration.
+
+All operational and commercial results are based on modeled or synthetic data and configurable simulation assumptions.
+
+This project is not an official IndiGo application, is not connected to live airline operational systems and is not a DGCA-approved crew scheduling or regulatory compliance platform.
 
 ---
 
