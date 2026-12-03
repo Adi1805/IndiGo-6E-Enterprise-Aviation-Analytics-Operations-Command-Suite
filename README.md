@@ -1013,7 +1013,14 @@ Example questions:
 
 The project explores LLM-powered responses alongside data-backed statistical analysis.
 
-![6E AI Copilot](screenshots/ai-copilot.png)
+<img width="1917" height="916" alt="Copilot Image 1" src="https://github.com/user-attachments/assets/366d7f1e-3bb6-4d8f-81da-86ba94b2b88a" />
+<img width="1915" height="912" alt="Copilot Image 2" src="https://github.com/user-attachments/assets/f511c23d-c8be-4186-8a3e-a30666474018" />
+<img width="1907" height="911" alt="Copilot Image 3" src="https://github.com/user-attachments/assets/897d2a2d-5316-4683-a058-d0b960f69b60" />
+<img width="1876" height="696" alt="Copilot Image 4" src="https://github.com/user-attachments/assets/2a12b134-ea99-4181-92b4-07960e451f98" />
+
+
+
+
 
 ### 2. Catering Waste Optimizer
 
@@ -1030,7 +1037,12 @@ Potential model features include:
 
 The project explores Random Forest regression as a forecasting approach.
 
-![Catering Waste Optimizer](screenshots/catering-optimizer.png)
+<img width="1897" height="912" alt="Catering Image 1" src="https://github.com/user-attachments/assets/5594107d-b020-4290-ac64-4a3676cbab8d" />
+<img width="1912" height="912" alt="Catering Image 2" src="https://github.com/user-attachments/assets/3908b063-22ad-4794-8e58-c5c52beab6b7" />
+<img width="1917" height="912" alt="Catering Image 3" src="https://github.com/user-attachments/assets/608385fe-aca9-4c84-9bfa-bd0b6ca5f5f9" />
+<img width="1907" height="642" alt="Catering Image 4" src="https://github.com/user-attachments/assets/9b5a7ca4-018d-41ee-bba1-f98bc4f3fb3f" />
+<img width="1856" height="686" alt="Catering Image 5" src="https://github.com/user-attachments/assets/c8aaffe2-7772-4ab7-9ed9-78c2817a9dc0" />
+<img width="1896" height="847" alt="Catering Image 6" src="https://github.com/user-attachments/assets/8ee4a75b-1e9f-43c7-83ea-d3c1b82df081" />
 
 Any waste-reduction percentage or financial saving should be supported by a clearly documented evaluation before being described as a measured result.
 
