@@ -1,0 +1,16 @@
+{
+  "description": "Illustrative preparation and packaging assumptions, not verified IndiGo specifications. Edit only using approved recipe and supplier information.",
+  "recipes": {
+    "BEV_01": {"product": "Masala Tea (Low sugar)", "material": "Low-sugar tea premix", "unit": "g", "per_serving": 14, "pack_size": 100, "water_ml": 150},
+    "BEV_02": {"product": "Hot Chocolate", "material": "Chocolate premix", "unit": "g", "per_serving": 20, "pack_size": 100, "water_ml": 150},
+    "BEV_03": {"product": "Masala Tea", "material": "Masala tea premix", "unit": "g", "per_serving": 14, "pack_size": 100, "water_ml": 150},
+    "BEV_04": {"product": "Black Tea (Darjeeling)", "material": "Darjeeling tea bags", "unit": "bags", "per_serving": 1, "pack_size": 1, "water_ml": 150},
+    "BEV_05": {"product": "Black Coffee (Without sugar)", "material": "Instant black coffee powder", "unit": "g", "per_serving": 2, "pack_size": 100, "water_ml": 150},
+    "BEV_06": {"product": "Calming Blue (Masala)", "material": "Calming Blue tea portions", "unit": "portions", "per_serving": 1, "pack_size": 1, "water_ml": 150},
+    "BEV_07": {"product": "Cappuccino", "material": "Cappuccino premix", "unit": "g", "per_serving": 15, "pack_size": 100, "water_ml": 150},
+    "BEV_08": {"product": "Aerated Soft Drink (Zero Sugar)", "material": "Zero-sugar soft drink", "unit": "ml", "per_serving": 150, "pack_size": 1000, "water_ml": 0},
+    "BEV_09": {"product": "Aerated Soft Drink", "material": "Regular soft drink", "unit": "ml", "per_serving": 150, "pack_size": 1000, "water_ml": 0},
+    "BEV_10": {"product": "Spiced Buttermilk", "material": "Ready-made spiced buttermilk", "unit": "ml", "per_serving": 150, "pack_size": 200, "water_ml": 0},
+    "BEV_11": {"product": "Beverage of the Day (Mixed Fruit Juice / Coco Litchi)", "material": "Selected beverage of the day", "unit": "ml", "per_serving": 150, "pack_size": 1000, "water_ml": 0}
+  }
+}

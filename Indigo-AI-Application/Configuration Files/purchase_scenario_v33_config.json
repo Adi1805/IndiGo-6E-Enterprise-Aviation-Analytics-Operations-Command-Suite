@@ -1,0 +1,212 @@
+{
+  "version": 3,
+  "assumption_note": "All probabilities, costs, packaging, resource limits and service times are illustrative scenario assumptions, not verified IndiGo data.",
+  "duration_bands": [
+    {
+      "max_minutes": 60,
+      "rate": [
+        0.15,
+        0.3
+      ],
+      "snack_share": 0.85
+    },
+    {
+      "max_minutes": 90,
+      "rate": [
+        0.3,
+        0.4
+      ],
+      "snack_share": 0.72
+    },
+    {
+      "max_minutes": 180,
+      "rate": [
+        0.35,
+        0.4
+      ],
+      "snack_share": 0.65
+    },
+    {
+      "max_minutes": 1440,
+      "rate": [
+        0.35,
+        0.45
+      ],
+      "snack_share": 0.5
+    }
+  ],
+  "drink_only_buyer_share": 0.0,
+  "extra_snack_probability": 0.25,
+  "bundled_drink_probability": 0.72,
+  "extra_snack_drink_probability": 0.0,
+  "prebook_drink_probability": 0.85,
+  "included_meal_drink_probability": 0.8,
+  "snack_weights": [
+    0.26,
+    0.25,
+    0.23,
+    0.16,
+    0.1
+  ],
+  "scenario_capacity": {
+    "ATR": [
+      65,
+      100
+    ],
+    "A320": [
+      130,
+      200
+    ],
+    "A321": [
+      160,
+      240
+    ]
+  },
+  "samples": 4096,
+  "seed": 42,
+  "entitlement_overlap_share": 0.1,
+  "strategies": {
+    "profit": 0.35,
+    "balanced": 1.0,
+    "service": 2.0
+  },
+  "default_strategy": "balanced",
+  "protection_value_inr": 12,
+  "beverage_weights": {
+    "hot": [
+      0.16,
+      0.06,
+      0.32,
+      0.1,
+      0.1,
+      0.04,
+      0.22
+    ],
+    "cold": [
+      0.18,
+      0.36,
+      0.16,
+      0.3
+    ]
+  },
+  "hot_share": {
+    "breakfast": 0.78,
+    "lunch": 0.32,
+    "dinner": 0.48,
+    "snack": 0.55,
+    "other": 0.5
+  },
+  "source_hot_adjustment": {
+    "onboard": 0.0,
+    "prebook": -0.03,
+    "included": -0.05
+  },
+  "historical_mix_share": 0.15,
+  "cup_cost_inr": 3,
+  "stirrer_cost_inr": 1,
+  "cup_kg": 0.005,
+  "cup_l": 0.025,
+  "physical": {
+    "ATR": {
+      "weight_kg": 24,
+      "volume_l": 55,
+      "nonservice_minutes": 25,
+      "parallel_service_staff": 2,
+      "reserved_meal_seconds": 14
+    },
+    "A320": {
+      "weight_kg": 50,
+      "volume_l": 110,
+      "nonservice_minutes": 30,
+      "parallel_service_staff": 3,
+      "reserved_meal_seconds": 14
+    },
+    "A321": {
+      "weight_kg": 65,
+      "volume_l": 145,
+      "nonservice_minutes": 30,
+      "parallel_service_staff": 3,
+      "reserved_meal_seconds": 14
+    }
+  },
+  "item_resources": {
+    "bowls": {
+      "kg": 0.15,
+      "litres": 0.6,
+      "seconds": 35
+    },
+    "snacks": {
+      "kg": 0.09,
+      "litres": 0.22,
+      "seconds": 15
+    },
+    "hot_drinks": {
+      "seconds": 28
+    },
+    "cold_drinks": {
+      "seconds": 15
+    }
+  },
+  "beverage_pack_resources": {
+    "BEV_01": {
+      "pack_cost_inr": 135,
+      "pack_kg": 0.11,
+      "pack_l": 0.2
+    },
+    "BEV_02": {
+      "pack_cost_inr": 120,
+      "pack_kg": 0.11,
+      "pack_l": 0.2
+    },
+    "BEV_03": {
+      "pack_cost_inr": 135,
+      "pack_kg": 0.11,
+      "pack_l": 0.2
+    },
+    "BEV_04": {
+      "pack_cost_inr": 18,
+      "pack_kg": 0.005,
+      "pack_l": 0.02
+    },
+    "BEV_05": {
+      "pack_cost_inr": 400,
+      "pack_kg": 0.12,
+      "pack_l": 0.25
+    },
+    "BEV_06": {
+      "pack_cost_inr": 18,
+      "pack_kg": 0.005,
+      "pack_l": 0.02
+    },
+    "BEV_07": {
+      "pack_cost_inr": 130,
+      "pack_kg": 0.11,
+      "pack_l": 0.2
+    },
+    "BEV_08": {
+      "pack_cost_inr": 140,
+      "pack_kg": 1.05,
+      "pack_l": 1.15
+    },
+    "BEV_09": {
+      "pack_cost_inr": 140,
+      "pack_kg": 1.05,
+      "pack_l": 1.15
+    },
+    "BEV_10": {
+      "pack_cost_inr": 35,
+      "pack_kg": 0.21,
+      "pack_l": 0.24
+    },
+    "BEV_11": {
+      "pack_cost_inr": 140,
+      "pack_kg": 1.05,
+      "pack_l": 1.15
+    }
+  },
+  "menu_catalogue": {
+    "from": "2025-09-01",
+    "through": "2026-09-30",
+    "future_policy": "historical reference scenario only; no new products or verified current availability"
+  }
+}
